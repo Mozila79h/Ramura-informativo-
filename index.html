@@ -1,0 +1,2084 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Crônica do Hexa: Arquivos de Taka no Ike - Enciclopédia Mágica</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Uncial+Antiqua&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ======================================================================
+           1. VARIÁVEIS E GLOW INTENSO
+        ====================================================================== */
+        :root {
+            /* Paleta de Cores (Intensificada) */
+            --color-dark-base: #0a0715; /* Sombrio, violeta profundo */
+            --color-dark-accent: #1e1935; /* Fundo de seção/papiro escuro */
+            --color-gold: #ffebcc; /* Ouro mais claro e brilhante */
+            --color-hexa-blue: #00e5ff; /* Ciano/Hexa MAIS BRILHANTE */
+            --color-magic-violet: #8c73ff; /* Violeta mágico */
+            --color-light-text: #f0f0f0;
+
+            /* EFEITOS DE GLOW E SHADOW */
+            --glow-hexa: 0 0 25px var(--color-hexa-blue), 0 0 40px rgba(0, 229, 255, 0.6);
+            --glow-violet: 0 0 15px var(--color-magic-violet), 0 0 30px rgba(140, 115, 255, 0.4);
+            --glow-text: 0 0 5px var(--color-light-text), var(--glow-hexa), var(--glow-violet);
+        }
+
+        /* Tipografia */
+        .font-cinzel { font-family: 'Cinzel', serif; } 
+        .font-garamond { font-family: 'Cormorant Garamond', serif; }
+        .font-ancient { font-family: 'Uncial Antiqua', cursive; }
+
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            background-color: var(--color-dark-base);
+            color: var(--color-light-text);
+            line-height: 1.7;
+            overflow-x: hidden;
+            position: relative;
+            font-size: 1.1em;
+        }
+
+        /* ======================================================================
+           2. TÍTULOS MÁGICOS E RESPONSIVOS (CLANP)
+        ====================================================================== */
+        h1, h2, h3, h4, h5 {
+            color: var(--color-gold);
+            text-align: center;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-shadow: var(--glow-text); /* Brilho em camadas */
+            margin-top: 40px;
+        }
+
+        /* H1: O Mais Brilhante e Responsivo */
+        h1 { 
+            font-size: clamp(3em, 8vw, 6em); /* Escala de 3em a 6em */
+            margin-top: 0; 
+            letter-spacing: 0.5em;
+        }
+        
+        /* H2: Títulos de Seção */
+        h2 { 
+            font-size: clamp(2em, 5vw, 4em); /* Escala de 2em a 4em */
+            margin-bottom: 40px; 
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(0, 229, 255, 0.3);
+            text-shadow: var(--glow-hexa), 0 0 10px var(--color-gold);
+        }
+        
+        /* H3: Subtítulos com destaque */
+        h3 { 
+            font-size: clamp(1.4em, 3vw, 2em);
+            color: var(--color-hexa-blue); 
+            margin-top: 30px;
+            padding: 5px 15px; /* Padding para destaque */
+            display: inline-block;
+            border-radius: 4px;
+            background-color: rgba(30, 25, 53, 0.3); /* Fundo sutil */
+            box-shadow: 0 0 8px rgba(140, 115, 255, 0.5); /* Sombra suave de destaque */
+            text-shadow: 0 0 10px var(--color-hexa-blue);
+        }
+        
+
+        /* ======================================================================
+           3. LAYOUT, SEÇÕES E GLOW NAS CAIXAS
+        ====================================================================== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .section {
+            padding: 80px 0;
+            margin: 40px 0;
+            background-color: var(--color-dark-accent);
+            /* Sombra profunda + Glow em camadas */
+            box-shadow: 0 0 60px rgba(0, 0, 0, 0.9), var(--glow-hexa), 0 0 20px rgba(140, 115, 255, 0.5);
+            border-radius: 12px;
+            border: 2px solid var(--color-magic-violet); /* Borda mágica */
+            transition: box-shadow 0.5s ease;
+        }
+
+        .section:hover {
+            box-shadow: 0 0 80px rgba(0, 0, 0, 1), 0 0 50px var(--color-hexa-blue), 0 0 30px var(--color-magic-violet);
+        }
+
+        /* Hero Section (Foco no Mistério) */
+        #hero {
+            /* ... (manter estilos básicos) */
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            background: url('https://via.placeholder.com/1920x1080/0a0715/8c73ff?text=O+Vazio+e+o+Brilho+do+Hexa') no-repeat center center/cover;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .cta-button {
+            /* ... (manter estilos básicos) */
+            padding: 18px 40px;
+            background: linear-gradient(45deg, var(--color-hexa-blue), #0089a0);
+            color: var(--color-gold);
+            border: 3px solid var(--color-gold);
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 1.4em;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            transition: all 0.4s ease;
+            box-shadow: 0 0 20px var(--color-hexa-blue);
+            z-index: 2;
+        }
+
+        .cta-button:hover {
+            background: linear-gradient(45deg, #4dd0e1, var(--color-hexa-blue));
+            box-shadow: 0 0 45px var(--color-hexa-blue), 0 0 20px var(--color-gold);
+            transform: scale(1.1); /* Mais agressivo */
+        }
+
+        /* Cartões de Dados com Glow no Hover */
+        .data-card {
+            background-color: var(--color-dark-base);
+            padding: 25px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            border-left: 5px solid var(--color-gold);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+            transition: all 0.3s ease;
+        }
+        .data-card:hover {
+            border-left: 5px solid var(--color-hexa-blue);
+            transform: scale(1.02); /* Escala sutil */
+            box-shadow: 0 0 25px var(--color-hexa-blue), 0 0 10px var(--color-magic-violet);
+        }
+        
+        /* Estilo para Tabela (Tópico 12 e Tópico 1) */
+        .timeline-table, .map-table {
+            width: 100%;
+            border-collapse: separate; 
+            border-spacing: 0 10px; 
+            margin-top: 20px;
+            font-size: 1.1em;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+            border-radius: 8px;
+            overflow: hidden; /* Garante que o border-radius funcione */
+        }
+        .timeline-table th, .timeline-table td, .map-table th, .map-table td {
+            padding: 15px 20px;
+            text-align: left;
+            background-color: #120e20; 
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.05);
+        }
+        .timeline-table th, .map-table th {
+            background-color: #2a2340; 
+            color: var(--color-hexa-blue);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            border-bottom: 2px solid var(--color-hexa-blue);
+            box-shadow: inset 0 2px 5px rgba(0, 188, 212, 0.2);
+        }
+        
+        /* Estilo para Listas de Raças/Clãs/Cidades/Cultura (Tópicos 2, 8, 9, 10, 13) */
+        .race-list, .clan-list, .culture-list, .city-list, .regiment-list {
+            list-style: none;
+            padding: 0;
+            columns: 2; /* Manter em duas colunas */
+            gap: 20px;
+        }
+        
+        .race-list li, .clan-list li, .culture-list li, .city-list li, .regiment-list li {
+            background-color: #2a2340;
+            margin-bottom: 12px;
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 4px solid var(--color-magic-violet);
+            box-shadow: 0 0 5px rgba(140, 115, 255, 0.3);
+            break-inside: avoid-column;
+            transition: background-color 0.3s ease;
+        }
+        
+        .race-list li:hover, .clan-list li:hover {
+            background-color: #383050;
+            border-left-color: var(--color-hexa-blue);
+        }
+
+        .race-list li strong, .clan-list li strong, .culture-list li strong {
+            color: var(--color-hexa-blue);
+            font-weight: bold;
+            text-shadow: 0 0 5px rgba(0, 188, 212, 0.4);
+        }
+
+        /* --- Estilo para a Trama Principal (Tópico 10) --- */
+        #trama-principal {
+            background-color: #120e20;
+            padding: 30px;
+            border-radius: 10px;
+            border: 2px dashed var(--color-gold);
+            margin-top: 40px;
+            box-shadow: 0 0 30px rgba(232, 199, 131, 0.3), var(--glow-violet);
+            font-style: italic;
+            text-align: center;
+            line-height: 1.8;
+        }
+
+        /* ======================================================================
+           4. ANIMAÇÕES E PARTÍCULAS REFORÇADAS (JS E CSS)
+        ====================================================================== */
+        
+        /* Keyframe para a flutuação mágica das partículas */
+        @keyframes particle-float {
+            0% { transform: translate(0, 0) scale(0.9); opacity: 0; }
+            30% { opacity: 0.9; }
+            100% { transform: translate(50px, -150px) scale(1.2); opacity: 0; }
+        }
+
+        .light-particle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            box-shadow: 0 0 10px var(--color-hexa-blue), 0 0 5px var(--color-light-text);
+            opacity: 0;
+            animation: particle-float 8s ease-in-out forwards; /* Animação mais longa */
+            z-index: 5;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9em;
+            color: #777;
+        }
+        
+        /* Responsividade para colunas */
+        @media (max-width: 768px) {
+            .race-list, .clan-list, .culture-list, .city-list, .regiment-list {
+                columns: 1; 
+            }
+            .data-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+  #visor-img {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    justify-content: center;
+    align-items: center;
+  }
+
+  #visor-img img {
+    max-width: 80%;
+    max-height: 80%;
+    border-radius: 10px;
+  }
+tbody tr {
+    transition: 0.15s ease;
+}
+
+tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.10);
+    transform: scale(1.02);
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+}
+//=================NOVO====================
+       html {
+            scroll-behavior: smooth;
+        }
+
+        #sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 35px; 
+            height: 100%;
+            background: #111;
+            padding: 15px;
+            overflow-y: auto;
+        }
+
+        #sidebar a {
+            display: block;
+            color: white;
+            margin-bottom: 10px;
+            text-decoration: none;
+            font-size: 14px;  
+        }
+
+        #sidebar a:hover {
+            color: gold;
+        }
+
+        body {
+            margin-left: 70px; /* acompanha a largura da barra */
+        }
+//====================BORDA AZUl===============================
+.section {
+    position: relative;
+    overflow: hidden;
+}
+
+.section::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    box-shadow: 0 0 40px rgba(0, 229, 255, 0.15),
+                0 0 80px rgba(140, 115,255,0.15);
+    pointer-events: none;
+    animation: pulsar-aura 5s ease-in-out infinite;
+}
+
+@keyframes pulsar-aura {
+    0% { opacity: 0.2; }
+    50% { opacity: 0.6; }
+    100% { opacity: 0.2; }
+}
+//====================LALA=====================
+/* ====== HEXA AZUL – EFEITOS VISUAIS ====== */
+
+/* Aparição suave */
+.fade-magic {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: 0.8s ease-out;
+}
+.fade-magic.visivel {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Runas mágicas */
+.magic-rune {
+    position: fixed;
+    font-family: 'Uncial Antiqua', cursive;
+    font-size: 2rem;
+    color: rgba(0, 229, 255, 0.12);
+    pointer-events: none;
+    user-select: none;
+    z-index: 5;
+    animation: flutua-runa 7s linear infinite;
+    text-shadow: 0 0 12px rgba(0,229,255,0.25);
+}
+@keyframes flutua-runa {
+    0%   { transform: translateY(120vh) rotate(0deg); opacity: 0; }
+    10%  { opacity: 0.7; }
+    100% { transform: translateY(-140vh) rotate(360deg); opacity: 0; }
+}
+
+/* Cristais flutuantes */
+.crystal-shard {
+    position: fixed;
+    width: 8px;
+    height: 28px;
+    background: linear-gradient(180deg, rgba(0,229,255,0.9), rgba(140,115,255,0.35));
+    border-radius: 4px;
+    box-shadow: 0 0 14px rgba(0,229,255,0.4);
+    opacity: 0.9;
+    pointer-events: none;
+    z-index: 4;
+    animation: shard-flutua 8s ease-in-out infinite;
+}
+@keyframes shard-flutua {
+    0% { transform: translateY(0) rotate(0deg); opacity: .4; }
+    50% { transform: translateY(-30px) rotate(15deg); opacity: 1; }
+    100% { transform: translateY(0) rotate(0deg); opacity: .4; }
+}
+
+/* Títulos com barra arcana */
+h2::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -8px;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--color-hexa-blue), transparent);
+    filter: blur(6px);
+}
+
+/* Efeito mágico em cards */
+.data-card:hover {
+    box-shadow: 0 0 25px rgba(0,229,255,0.25);
+    transform: translateY(-4px);
+}
+
+/* ====== MENU MÁGICO LATERAL ====== */
+#nav-magico {
+    position: fixed;
+    top: 50%;
+    left: 10px;
+    transform: translateY(-50%);
+    padding: 10px;
+    background: rgba(10,15,25,0.65);
+    border: 1px solid rgba(0,229,255,0.25);
+    border-radius: 10px;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 0 20px rgba(0,229,255,0.15);
+    z-index: 20;
+}
+#nav-magico button.toggle-nav {
+    background: none;
+    color: var(--color-hexa-blue);
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+}
+#nav-magico .links {
+    display: none;
+    margin-top: 10px;
+}
+#nav-magico.open .links {
+    display: block;
+}
+#nav-magico .links a {
+    display: block;
+    margin: 5px 0;
+    color: var(--color-gold);
+    text-decoration: none;
+}
+#nav-magico .links a:hover {
+    color: var(--color-hexa-blue);
+    transform: translateX(5px);
+}
+
+/* ====== FIM HEXA AZUL ====== */
+    
+/* ===== RESPONSIVIDADE EXTRA (AUTO AJUSTE MOBILE) ===== */
+@media (max-width: 900px){
+    body { margin-left: 0 !important; }
+    #sidebar {
+        position: fixed;
+        bottom: 0;
+        top: auto;
+        width: 100%;
+        height: auto;
+        display: flex;
+        overflow-x: auto;
+        padding: 8px;
+        z-index: 999;
+    }
+    #sidebar a {
+        font-size: 12px;
+        margin-right: 10px;
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 600px){
+    h1 { letter-spacing: 0.2em; }
+    .container { padding: 20px 12px; }
+    .section { padding: 40px 10px; }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    .timeline-table, .map-table {
+        display: block;
+        overflow-x: auto;
+    }
+
+    #hero {
+        height: auto;
+        padding: 60px 20px;
+    }
+
+    .cta-button {
+        font-size: 1em;
+        padding: 12px 18px;
+    }
+}
+
+</style>
+</head>
+<body class="font-garamond">
+    <div id="sidebar">
+    <a href="#topico-1">T1 </a>
+    <a href="#topico-2">T2 Raças</a>
+    <a href="#topico-3">T3 Bestas</a>
+    <a href="#topico-4">T4 Nomes</a>
+    <a href="#topico-5">T5 Armor</a>
+    <a href="#topico-6">T6 Artefato</a>
+    <a href="#topico-7">T7 Mapa</a>
+    <a href="#topico-8">T8 Cultura</a>
+    <a href="#topico-9">T9 Militar</a>
+    <a href="#topico-10">T10 Magia</a>
+    <a href="#topico-11">T11 Idioma</a>
+</div>
+    <header id="hero" class="font-cinzel">
+        <div class="mist"></div>
+        <div id="hero-content">
+            <h1 class="main-title">RAMURA</h1>
+            <p class="subtitle">Arquivos Confidenciais de Taka no Ike: Enciclopédia da Magia</p>
+            <a href="#timeline" class="cta-button "id="btnAventura">DESCOBRIR O SEGREDO</a>
+</div>
+
+</header>
+    <nav style="text-align:center; padding: 15px 0; background-color: var(--color-dark-accent); border-bottom: 2px solid var(--color-hexa-blue); box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);">
+        <a href="#timeline" style="color:var(--color-gold); margin: 0 10px; text-decoration: none; font-weight: bold;">Cronologia</a> |
+        <a href="#factions" style="color:var(--color-gold); margin: 0 10px; text-decoration: none; font-weight: bold;">Facções</a> |
+        <a href="#bestiary" style="color:var(--color-gold); margin: 0 10px; text-decoration: none; font-weight: bold;">Bestiário</a> |
+        <a href="#armors" style="color:var(--color-gold); margin: 0 10px; text-decoration: none; font-weight: bold;">Crystaler</a> |
+        <a href="#techniques" style="color:var(--color-gold); margin: 0 10px; text-decoration: none; font-weight: bold;">Técnicas</a> |
+        <a href="#topico8" style="color:var(--color-gold); margin: 0 10px; text-decoration: none; font-weight: bold;">Lugares</a> |
+        <a href="#topico11" style="color:var(--color-gold); margin: 0 10px; text-decoration: none; font-weight: bold;">Regimentos</a>
+    </nav>
+
+
+    <section id="timeline" class="section">
+        <div class="container">
+            <h2 id="topico-1" class="font-cinzel">TÓPICO 1: O AVANÇO DO TEMPO</h2>
+            <p style="text-align: center; color: var(--color-hexa-blue); font-style: italic;">"O tempo é o campo de batalha mais antigo."</p>
+
+            <h3 class="font-cinzel">ANO 506: O COMEÇO</h3>
+            <table class="timeline-table">
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>Idade (506)</th>
+                        <th>Nascimento (Ano)</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                </tbody>
+<tr onclick="mostrarImagem('https://i.imgur.com/i5tFZrc.jpeg')">
+                    <td>Fardan</td><td>15</td><td>491</td><td>Principal</td></tr>
+<tr onclick="mostrarImagem('https://i.imgur.com/lARhXJt.jpeg')">
+                    <td>Debora</td><td>15</td><td>491</td><td>Principal</td></tr>
+<tr onclick="mostrarImagem('https://i.imgur.com/XGUsPav.jpeg')">
+                    <td>Mezumi</td><td>17</td><td>489</td><td>Principal</td></tr>
+<tr onclick="mostrarImagem('https://i.imgur.com/L7dARdb.png')">
+                    <td>Mia</td><td>14</td><td>492</td><td>Principal</td></tr>
+<tr onclick="mostrarImagem('https://i.imgur.com/w2dxOjK.jpeg')">
+                    <td>Cailan</td><td>15</td><td>491</td><td>Principal</td></tr>
+<tr onclick="mostrarImagem('https://i.imgur.com/c4a3OI3.jpeg')">
+                    <td>Isabel</td><td>17</td><td>489</td><td>Principal</td></tr>
+<tr onclick="mostrarImagem('https://i.imgur.com/rgW0luK.png')">
+                    <td>Marta</td><td>14</td><td>492</td><td>Principal</td></tr>
+                    <td>Rami</td><td>16</td><td>490</td><td>Principal</td></tr>
+<tr onclick="mostrarImagem('https://i.imgur.com/iYnrjpi.png')">
+                    <td>Jalex</td><td>17</td><td>489</td><td>Principal</td></tr>
+                    <td>Zain</td><td>48</td><td>458</td><td>Secundário/Guia</td></tr>
+                    <td>Ruth</td><td>48</td><td>458</td><td>Secundário/Guia</td></tr>
+                    <td>Roffman</td><td>46</td><td>460</td><td>Secundário/Guia</td></tr>
+<tr onclick="mostrarImagem('https://i.imgur.com/SnHU46g.png')">
+                    <td>Charlie</td><td>40</td><td>466</td><td>Secundário/Guia</td></tr>
+                    <td>Tania</td><td>45</td><td>461</td><td>Secundário/Guia</td></tr>
+<tr onclick="mostrarImagem('https://i.imgur.com/pQP1oxy.png')">
+                    <td>Hija</td><td>38</td><td>468</td><td>Secundário/Guia</td></tr>
+<tr onclick="mostrarImagem('https://i.imgur.com/9VzJ9BL.png')">
+                    <td>Kyou</td><td>47</td><td>459</td><td>Secundário/Guia</td></tr>
+<tr onclick="mostrarImagem('https://i.imgur.com/resUX77.png')">
+                    <td>Maiura</td><td>49</td><td>457</td><td>Secundário/Guia</td></tr>
+<tr onclick="mostrarImagem('https://i.imgur.com/jgCEd0s.png')">
+                    <td>Killena</td><td>37</td><td>469</td><td>Secundário/Guia</td></tr>
+                </tbody>
+            </table>
+
+            <h3 class="font-cinzel">EVOLUÇÃO DOS ANOS (510 - 516)</h3>
+            <div class="data-grid">
+                 <div class="data-card">
+                    <h3 class="font-cinzel">ANO 510</h3>
+                    <p>Fardan: 19 | Debora: 19 | Mezumi: 21</p>
+                    <p>Mia: 18 | Cailan: 19 | Isabel: 21</p>
+                    <p>Marta: 18 | Rami: 20 | Jalex: 21</p>
+                    <p>Zain: 52 | Roffman: 50 | Ruth: 52</p>
+                    <p>Charlie: 44 | Tania: 49 | Hija: 42</p>
+                    <p>Kyou: 51 | Maiura: 52 | Killena: 41</p>
+                </div>
+                <div class="data-card">
+                    <h3 class="font-cinzel">ANO 512</h3>
+                    <p>Fardan: 21 | Debora: 21 | Mezumi: 23</p>
+                    <p>Mia: 20 | Cailan: 21 | Isabel: 23</p>
+                    <p>Marta: 20 | Rami: 22 | Jalex: 23</p>
+                    <p>Zain: 54 | Roffman: 52 | Ruth: 54</p>
+                    <p>Charlie: 46 | Tania: 51 | Hija: 44</p>
+                    <p>Kyou: 53 | Maiura: 54 | Killena: 43</p>
+                </div>
+                <div class="data-card">
+                    <h3 class="font-cinzel">ANO 516</h3>
+                    <p>Fardan: 25 | Debora: 25 | Mezumi: 27</p>
+                    <p>Mia: 24 | Cailan: 25 | Isabel: 27</p>
+                    <p>Marta: 24 | Rami: 26 | Jalex: 27</p>
+                    <p>Zain: 58 | Roffman: 57 | Ruth: 58</p>
+                    <p>Charlie: 50 | Tania: 55 | Hija: 48</p>
+                    <p>Kyou: 58 | Maiura: 58 | Killena: 47</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="factions" class="section">
+        <div class="container">
+            <h2 id="topico-2" class="font-cinzel">TÓPICO 2: RAÇAS, CLÃS E MARCAS DE SANGUE</h2>
+            
+            <div style="display: flex; gap: 40px; flex-wrap: wrap;">
+                <div style="flex: 1; min-width: 300px;">
+                    <h3 class="font-cinzel">RAÇAS CONHECIDAS</h3>
+                    <ul class="race-list font-garamond" style="columns: 1;">
+                        <li onclick="mostrarImagem('https://i.imgur.com/y4Hek34.png')">
+    <strong>ELFOS:</strong> Criaturas longevas e sábias, conforme a antiga tradição.</li>
+                        <li onclick="mostrarImagem('https://i.imgur.com/96FpFVE.jpeg')">
+                        <strong>AKARINS:</strong> Seres humanos normais, a maioria da população.</li>
+                        <li onclick="mostrarImagem('https://i.imgur.com/hBnSEAl.jpeg')">
+                        <strong>AZURA:</strong> Demônios ou Akrazis que assumem forma Humana (Akrazis em forma de Humanos).</li>
+                        <li onclick="mostrarImagem('https://i.imgur.com/yR58hOR.png')">
+                        <strong>AKRAZI’S:</strong> Seres de outro plano, conhecidos pelos seus Aspectos.</li>
+    </div>
+  </div>
+</div>
+                    </ul>
+                </div>
+<div class="container">
+                <div style="flex: 1; min-width: 300px;">
+                    <h3 class="font-cinzel">MARCAS DE CLÃS E SEUS SÍMBOLOS</h3>
+                    <ul class="clan-list font-garamond" style="columns: 1;">
+                        <li onclick="mostrarImagem('https://i.imgur.com/7zaZyws.jpeg')">
+                        <strong>Trinoita:</strong> Clã Sanguetsu</li>
+                        <li onclick="mostrarImagem('https://i.imgur.com/WOKz7QV.jpeg')">
+                        <strong>Kidorama:</strong> Clã Hakamiri</li>
+                        <li onclick="mostrarImagem('https://i.imgur.com/BMqxHyF.jpeg')">
+                        <strong>Karmelitra:</strong> Clã Nahai</li>
+                        <li onclick="mostrarImagem('https://i.imgur.com/7vjjQ3K.jpeg')">
+                        <strong>Monkiria:</strong> Clã Zatoru ou Satoru'</li>
+                        <li onclick="mostrarImagem('https://i.imgur.com/b2C5p7X.jpeg')">
+                        <strong>Lottus:</strong> Clã Kisaki (Comando de Animais)</li>
+                        <li onclick="mostrarImagem('https://i.imgur.com/zIEm9Ho.jpeg')">
+                        <strong>Samezuki:</strong> Clã Asakegayu</li>
+                        <li><strong>Mitriz:</strong> Clã Krauler</li>
+                        <li><strong>Magatha:</strong> Clã Fillher</li>
+                        <li><strong>Kamsera:</strong> Clã Brakey (Domadores de Dragões)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="crystaler-lore" style="text-align: center; margin-top: 40px;">
+                <h3 class="font-ancient" style="color: var(--color-gold); text-shadow: var(--glow-hexa);">Propriedades de cada clã</h3>
+                <pre style="white-space: pre-wrap; font-family: inherit;">
+CLÃ KAMSERA E O POVO DE TRENORIK
+
+O clã Kamsera é o primeiro povo a ter contato com dragões e domesticá-los
+No reino de TRENORIK ha uma cidade chamada Jilardia, dedicada apenas para domadores de dragões, lá é chamado de "manto draconaro". O reino de Trenorik é o mais forte em quesito "poder de fogo" Pois quase ninguém espera dragões em uma batalha. Porém algo me diz que eles não são especiais, pois os dragões de Akira ( A terra desconhecida) ainda continuam indomáveis. Os dracomantes do manto draconaro de Jilardia são chamados de pilotos, Keezo e dracomantes, mas isso pode variar de esquadra a esquadra. O povo de trenorik é muito resistente a fogo, e alguns lá dominam o elemento de fogo com maestria. No passado essa facilidade de dominar fogo foi o que desencadeou o interesse no uso de dragões pois eles pensavam ter nascido para ser dono daqueles monstros de asas.
+</pre>
+            </div>
+        </div>
+    </section>
+
+    <section id="bestiary" class="section">
+        <div class="container">
+            <h2 id="topico-3" class="font-cinzel">TÓPICO 3: BESTIÁRIO DE AKIRA</h2>
+
+            <div class="data-grid">
+                <div class="bestiary-entry data-card">
+                    <h3>1. FORMIGAS MATA GIGANTES</h3>
+                    <p> Ou As "formigas caçadoras" podem chegar ao tamanho de 13 centímetros e andam em bando. Não se engane pelo seu tamanho pois ela pode afugentar gigantes e outros animais dez vezes maiores que elas. São chamadas de caçadoras pois são territorialistas e poderosas, causando um efeito chamado de "Ego da formiga" que é quando qualquer animal ou ser humano entra em uma área que ela está residindo e é atacado ferozmente. Ainda não houve casos de mortes humanas pelas Formigas caçadoras, mas isso pode ser pelo motivo de que ninguém se atreve a disputar território com elas.</p>
+
+                </div>
+                <div class="bestiary-entry data-card">
+                    <h3>2. KIMINARI E REI</h3>
+                    <p>Um gigante peculiar, sua mão esquerda tem um rosto chamada "Rei" Juntos eles formam Kiminari e rei, antes dois seres humanos que forjavam espadas e agora gigantes destruidores que "está" acorrentados em uma caverna escondida nos confins da terra. Reza a lenda que essa caverna se encontra abaixo das terras de Akira.</p>
+                </div>
+
+
+                <div onclick="mostrarImagem('https://i.imgur.com/ULSmMzj.jpeg')">
+                <div class="bestiary-entry data-card">
+                    <h3>3. KRAKATUS</h3>
+                    <p>Um Gigante inteligente e em casos raros ele pode até falar. Uma grande ameaça caso for ameaçado. Normalmente os Krakatus são servos de Amahu assim como todos os outros gigantes, apenas com um diferencial; a lealdade o tempo todo, sob ordens ou não, o que os diferencia de seus parentes irracionais: Os Akkinador's.</p>
+                </div>
+</div>
+
+                <div onclick="mostrarImagem('https://i.imgur.com/5BSIskO.jpeg')">
+                <div class="bestiary-entry data-card">
+                    <h3>4. AKKINADOR</h3>
+                    <p>Um gigante irracional, esse pode ser uma ameaça, ou em alguns casos, ameaça nenhuma. Seguindo o extremo de todos os conceitos: ou ele é muito ingênuo ou é muito selvagem/bárbaro. Normalmente eles são perseguidores de elfos, mas mesmo assim todos os humanos e soldados mantêm um distanciamento considerável da espécie, tal espécie que vive em abundância nas terras de Akira.</p>
+                </div>
+</div>
+                <div onclick="mostrarImagem('https://i.imgur.com/3gdArnq.jpeg')">
+                <div class="bestiary-entry data-card">
+                    <h3>5. DOROBO </h3>
+                    <p>Destruidor de barricadas ( Explicação completa no TÓPICO 11, Verso 3.</p>
+</div> 
+</div> 
+<div class="bestiary-entry data-card">
+<a href="#tankers3" style="color:var(--color-hexa-blue); margin: 0 10px; text-decoration: none; font-weight: bold;">IR PARA O VERSO 3 DO TOPICO 11</a> 
+</div>   
+     
+                <div onclick="mostrarImagem('https://i.imgur.com/j3rt2Rg.jpeg')">
+                <div class="bestiary-entry data-card">
+                    <h3>6. LIKAHARIUS </h3>
+                    <p>As estatuas kroas, ou melhor: Criaturas kroas com a pele semelhante a de uma estatua, rigida, aspera e repleta de fissuras. Não se sabe a origem real, não se sabe nada tão profundo sobre elas, apenas que são extremamente assustadoras e sangrentas.</p>
+                </div>
+</div>
+            
+                <div onclick="mostrarImagem('https://i.imgur.com/thxVmH2.jpeg')">
+                <div class="bestiary-entry data-card">
+                    <h3>7. KORBIHUS</h3>
+                    <p>São Kroas semelhantes a um mímico ou metamorfo, do tipo sorrateiro que se desenvolve nas escuridão das cavernas, dos pantanos e florestas.</p>
+                </div>
+</div>
+           
+                <div onclick="mostrarImagem('https://i.imgur.com/fBiK1se.jpeg')">
+                <div class="bestiary-entry data-card">
+                    <h3>8. KROAS E GRUIAS</h3>
+                    <p>O nome usado para identificar criaturas demoniacas, pois acredita-se que a palavra: ( demonio, demoniaca ou inferno) atraem mal presságio.</p>
+                </div>
+</div>
+           
+
+                <div class="bestiary-entry data-card">
+                    <h3>9. RAVERNAA</h3>
+                    <p>O guardião da floresta de Pommer... Eu não consegui descobrir mais nada sobre ele. Talvez seja o medo de me aproximar... Confesso que é asqueroso, amedrontador e vertiginoso ver uma arvore falante.</p>
+                </div>
+</div>
+            
+                <div onclick="mostrarImagem('https://i.imgur.com/O4eDSNr.jpeg')">
+                <div class="bestiary-entry data-card">
+                    <h3>10. TIRANO</h3>
+                    <p>Um gigante um pouco menor que o sentinela mas com a mesma característica facial e corporal. Ao observar seu comportamento não notei nada muito mirabolante... É apenas um gigante muito comum, ou tão incomum a ponto de notar minha presença e estar se fingindo de tolo propositalmente</p>
+                </div>
+</div>
+            
+
+                <div onclick="mostrarImagem('https://i.imgur.com/a6Hset1.jpeg')">
+                <div class="bestiary-entry data-card">
+                    <h3>11. KALAHAR</h3>
+                    <p>O gigante de Amahu. Não tenho nada para escrever sobre ele, apenas que Amahu é tão misteriosa quanto esse mundo. Ela é conhecida como a mãe da flora e fauna em Akira, mas suponho que não se limite apenas a essa região. Não sei se deveria estar falando sobre, aqui até mesmo as arvores tem ouvidos.</p>
+                </div>
+</div>
+
+                <div onclick="mostrarImagem('https://i.imgur.com/x7zBHV2.jpeg')">
+                <div class="bestiary-entry data-card">
+                    <h3>12. JADE</h3>
+                    <p>Uma espécie de cão do inferno, medindo 150 metros de altura, um verdadeiro colosso aterrorizante. Não nos resta nenhuma informação concreta sobre sua existência ou origem, apenas migalhas de contos e relatos pouco confiáveis de pescadores, caçadores ou moradores das montanhas. Toda Ramura tem algo para contar sobre a temida Jade. O que mais se repete nos relatos é seu uivo quase como um pedido de ajuda melancólico que faz até mesmo o mais forte dos homens se amedrontar e sua semelhança a um grande cão esquelético.</p>
+                </div>
+</div>
+
+                <div onclick="mostrarImagem('https://i.imgur.com/HWA9dHk.jpeg')">
+                <div class="bestiary-entry data-card">
+                    <h3>12. KIMOKI</h3>
+                    <p>Sentimentos vagantes, ou melhor dizendo: Fantasmas. Os kimokis são os infelizes sentimentos que deixamos antes de morrer, sendo eles: medo, tristeza, rancor, raiva e etc… Eles vagam por aí repetindo suas últimas frases e revivendo seus últimos sentimentos antes da morte.</p>
+                </div>
+</div>
+           
+                <div onclick="mostrarImagem('https://i.imgur.com/SnQF7kO.jpeg')">
+                <div class="bestiary-entry data-card">
+                    <h3>12. TORUME</h3>
+                    <p>Torume:o dragão de Karceres ( HORKER o nome do Dragão mesclado no mago TORUME).</p>
+                </div>
+</div>
+
+                <div onclick="mostrarImagem('https://i.imgur.com/dc2dPW8.jpeg')">
+                <div class="bestiary-entry data-card">
+                    <h3>10. SAROH</h3>
+                    <p>Grande dragão ancião e rival de Horker, aposentado no pico de uma montanha nevada nas proximidades de Sadistic.</p>
+                </div>
+</div>
+            
+            <p style="text-align: center; margin-top: 40px; color: var(--color-magic-violet); font-style: italic;">Sinto que por enquanto é só... Viajarei ainda mais por esse mundo sedento por novas descobertas de especies para registrar tudo aqui.</p>
+        </div>
+</div>
+</div>
+    </section>
+
+
+
+              
+
+            <div class="data-grid">
+                <div class="data-card">
+            <h2 id="topico-4" class="font-cinzel">TÓPICO 4: NOMES REGISTRADOS</h2>
+            <pre style="white-space: pre-wrap; font-family: inherit;"> 
+<h4 class="font-cinzel" style="color: #5848FA; text-shadow: 0 0 15px rgba(255, 61, 0, 0.8);"> 
+PRINCIPAIS
+
+Cailan Ruver Hakamiri 
+Debora Koda Sanguetsu 
+Fardan ruver Hakamiri
+Isabel kishi Nahai
+Jalex kih asakegayu
+Marta kishi Nahai
+Mia Kattrin Hakamiri/Yamoshick
+Maia Flin Krauller
+Rami Lerry Krauller
+Sayuri Akame Yakana
+</h4>
+
+
+<h4 style="color: #917FF5; text-shadow: 0 0 15px rgba(255, 61, 0, 0.8);"> 
+SECUNDÁRIOS
+
+Adella Kensh Krauller (Mãe de Margot)***
+Amy Gordon Yakana ( Filha de Rulliver e Haela é irmã de Bela Gordon Krauller) 
+Alda Pillar Krauller ( Mulher de Roffman)
+Adete Kodec Nahai ( Mãe de Milly e irmã de segundo grau de Cailan)
+Bash Tilin Krauller ( tenente e treinador dos novos soldados em Sadistic)
+Bela Gordon Krauller ( Filha de Rulliver e Haela é irmã de Amy Gordon Yakana) 
+Carla lozz nahai ( médica do hospital nas temporadas mais avançadas)
+Clara Bonnie Crow Hakamiri ( FIlha de Clara Crow Hakamiri e irmã de Lilian Crow)
+Clara Crow Hakamiri (Mãe de Lilian e Bonnie)
+Connor Daniel Sanguetsu ( amigo de Jalex e ex integrante da Taki)
+Clarita Nagash sanguetsu ( empregada de mezumi e cuidadora também)***
+Chigork Marciel Hakamiri ( chefe do quartel general de Taka no ike em Pommer)
+Charlie Hoswell Asakegayu ( Pai de Mezumi e marido de Tania)***
+Cristina Agrest Kisaki ( Rainha de sadistic, irmã de Rami e filha de )
+Clinford Clayer concordian ( Governador de todo império de Pommer)
+Din Kaishi Sanguetsu ( Braço direito de Sakashi yuka)
+Emanuel Lorance Hakamiri (um integrante do esquadrão de Roffman)
+Ethan Karter Fillher ( Ex integrante da Taki amigo de Connor)
+Fabrice Luke Fillher ( informante de Sammuel) 
+Fhany Fox Fillher ( Ex integrante da Taki e Amiga de Lilian)
+Filip Von Krauler ( Guarda de Rena da primeira temporada)
+Fibuk Kan Fillher ( amigo próximo de Moji)
+Fulhat Fillher ( Ex General da ordem negra)
+Folks Dan Hakamiri ( integrante do esquadrão Akira de Roffman)
+Gina fuko Asakegayu ( empregada de Maiura)
+Gerik Ikishi Sanguetsu ( Amigo de Maia)
+Gerald Klary Kisaki ( Pai de Maia, marido de Miriã)
+Hank Duk Krauler (Guarda de Renna na primeira temporada e mais)
+Hakosh Ruver hakamiri ( pai de Maiura )
+Harley Trint Krauler ( Integrante do esquadrão Akira de Roffman)
+Hugo Marcel Krauler ( Servo da promotoria de justiça de Sadistic)
+Holly Becker Asakegayu ( Integrante da Taki e amigo de West)
+Haela Kumi Yakana ( Mulher de Rulliver, amiga de Cristina)
+Hago Nayash Sanguetsu ( Crush de Isabel, do exercito negro de Katari)
+Hija Hiotaki sanguetsu ( Mãe de Debora, mulher de Kyou)***
+Illa Karli Sanguetsu ( Soldado/ou não do exército de Katari )***
+Inmi o pássaro correio de Lyordia 
+Junker Hans fillher ( Governante da semi capital de Magatha, Katari)
+Jord franz Hakamiri ( Filho de Martin e Zenma)
+Jonas Illiard Krauller ( Marido de Cristina Agrest, general do regimento Crystaler)***
+Keegar hala krauller ( mãe de Maiura)
+Keny Salz Krauller ( integrante do exército de Roffman)
+Koy Ikko yakana
+Kaoji Hans Fillher ( filha de yurei)***
+Ken Becker Asakegayu ( Amigo de Ethan, Connor, Kin, Jalex e integrante da Taki)
+Kin Haiko Sanguetsu ( ..........taki.............)
+Kuperc Kult Fillher ( Criador das armaduras Cruzadoras)***
+Killena Vivik Kisaki ( Mulher de Maiura, mãe de Fardan e Cailan)***
+Kobenik Hillar Fillher ( Magathense amiga de Cailan e Will)
+Kyou Koda sanguetsu ( Pai de Debora e Marido de Hija)***
+Koomi Franz Fillher ( general de Moji )
+Lilian Crow hakamiri ( Amiga de jalex na Taki)
+Lonoha Homai yamoshik ( Akrazi inferior )
+Leya Franz Kisaki ( Filha de Martin e Zenma, irmã de Jord Franz)
+Loriela Ink Krauller ( Mãe de Amaki e Mulher de Tamai)
+Merlin Hans Fillher ( nome real de Yurei Hans Fillher)***
+Melissa Kobec Asakegayu ( Filha de Roffman)
+Magaki Yokita Asakegayu ( Chefe das tropas de Pommer capital)
+Moji Skarlet Fillher ( Tenente da ordem negra)
+Makai Nagash Kisaki ( Ex mulher, falecida de Roger )***
+Marshal Kin asakegayu ( Pai de Jalex e Marido de...)
+Mikuro Misashi Zantoru ( Mãe de Itsuke e de Gothic Misashi)***
+Miriã Flin Krauller ( Mãe de Maia, mulher de Gerald e irmã de Shelya)***
+Mandy ruver asakegayu ( Filha de Fardan com Mezumi)***
+Mezumi Hoswell Asakegayu ( Ex Mulher de Fardan e mãe de Mandy)***
+Martin Franz Hakamiri ( General fiel de Cailan e marido de Zenma)
+Margot Kensh Krauller ( Filha adotiva de Cailan e Mia)
+Milly Kodec Nahai ( Sobrinha de Cailan, filha de Adete)
+Mikael Torns Yakana ( Namorado de Yanna, elfo)
+Nebrez Hans Fillher ( General dos exércitos da semi capital, katari e parente de Yurei)***
+Otto Kishi Nahai ( Pai de Isabel, Marta e Marido de Shelya)***
+Otomi sankoi Fillher ( Criador do uniforme vermelho, irmão de Tamai e tio de Amaki)***
+Poll Pritz krauler ( Namorado de Maia)
+Renna Agrest Krauller ( rainha de sadistic)
+Ruth Foks Nahai ( Mãe adotiva de Cailan e mulher de Zain)***
+Rennes Karlton Fillher ( Último General do governo de Yurei)***
+Hu Grinf Yakana ( criador do conceito de magia filtrada hexa )
+Ramon Western Fillher ( Ex general da ordem negra)***
+Roger Gordon Krauler ( Tenente da divisão de policiais de Sadistic e irmão de segundo grau de Rulliver)
+Riffe Kell Hakamiri ( intergrante do esquadrão Akira de Roffman)
+Roffman Kobec Asakegayu ( Irmão de Roffman e tio de Cailan de segundo grau)
+Rulliver Gordon Krauller (marido de Haella e Braço direito do Chefe das tropas de sadistic e irmão de segundo grau de Roger, apelido Rull por Roger)
+Sammuel Fariz Hakamiri (General da taki na parte oeste da Taki)
+Shelya Flin Krauller ( Mãe de Isabel, Marta, irmã de Miriã e mulher de Otto)***
+Saori Akame Yakana ( Mãe de sayuri e ex General Kimera)***
+Taner ( Fardan disfarçado)
+Thegur Hugger Krauler ( Tenente do quartel de sadistic)
+Tucker Karter Fillher ( O Karcere)
+Trunk Ohar Fillher ( General do exército de reforço a Katari, exército de Bash e Isabel)***
+Tolther Cliffs Fillher ( Ex governador de Magatha)***
+Thomas Hoswell Asakegayu ( Pai de Charlie Hoswell)
+Tania Jayli Asakegayu ( Mãe de Mezumi e mulher de Charlie)***
+Tom signer ( Ex tenente da ordem negra)***
+Tamai sankoi Fillher ( Criador do uniforme Crystaler Branco, irmão de Otomi e pai de Amaki)
+Western Tuk Fillher (Integrante da Taki e amiga de Fhany)
+Will Bayer nahai ( Zelador das caudadeiras, salva vidas e amigo de CAilan)
+Yenk Donna hakamiri ( médica do hospital nas temporadas mais avançadas)
+Yukai Sakashi Sanguetsu ( O general da segunda semi capital, Sumary, em pommer)
+Yanna Parch Yakana ( Elfa melhor amiga de Sayuri e namorada de Mikaell)
+Zenma Vaish Kisaki ( Mãe de Jord e Leya, mulher de Martin)
+Zain Kodec asakegayu ( Pai adotivo de Cailan)***
+</h4>
+
+
+
+<h5 class="font-cinzel" style="color: #ff3d00; text-shadow: 0 0 15px rgba(255, 61, 0, 0.8);"> 
+VILÕES
+
+Amaki Tamai Fillher
+Gothic Misashi Zantoru
+Itsuke Misashi Zantoru
+Maiura Ruver Hakamiri
+Renes Hans Fillher
+Yurei Hans Fillher ( mais conhecido como MerLin Hans Fillher)
+</h5>
+
+<h4 style="color: #FFF563; text-shadow: 0 0 15px rgba(255, 61, 0, 0.8);"> 
+AKRAZI’s
+
+LÍNGUA: AKRAZIANO
+
+Chi no Raysen ( aspecto do ferro)
+Frauz Sauor ( aspecto do falcão)
+Maldur Yamoshick ( aspecto da ira)
+Kenzi Mitriz ( aspecto da força)
+Kooi Samezuki ( aspecto da dor) 
+Ken Karmelitra (aspecto do pavor)
+Ramura Yamoshick ( aspecto da sabedoria)
+Shi Kidorama ( aspecto de batalha)
+Yakora Magatha ( aspecto da ambição)
+Zen Kamsera ( aspecto de Akrazi)
+Mosh Trinoita ( aspecto do sangue).</pre>
+</div>
+</h4>
+
+
+    <section id="armors" class="section">
+        <div class="container">
+            <h2 id="topico-5" class="font-cinzel">TÓPICO 5: AS ARMADURAS CRYSTALER (O PODER HEXAGONAL)</h2>
+            <p style="text-align: center; color: var(--color-hexa-blue);">Criadas pelos irmãos Tamai, Otomi e Komoi Sankoi Fillher, estas armaduras são forjadas pela reação de **Átomos Hexagonais** (Hexa) e o metal raro **Crysta de Kin**.</p>
+            
+            <div class="armor-section">
+
+                <div onclick="mostrarImagem('https://i.imgur.com/P5xJlIq.jpeg')">
+                <div class="bestiary-entry data-card">
+                    <h3 class="font-cinzel" style="color: white; text-shadow: 0 0 15px rgba(255, 255, 255, 0.8);">BRANCOS (Otomi)</h3>
+                    <p><strong>Desejo:</strong> Cura e Salvação da Humanidade. <strong>Etapas:</strong> Cinzas, Nevasca, Soldado de Neve, Anjo Branco.</p>
+                </div>
+</div>
+
+                <div onclick="mostrarImagem('https://i.imgur.com/yF8rakg.jpeg')">
+                <div class="bestiary-entry data-card">
+                    <h3 class="font-cinzel" style="color: #ff3d00; text-shadow: 0 0 15px rgba(255, 61, 0, 0.8);">VERMELHOS (Tamai)</h3>
+                    <p><strong>Desejo:</strong> Justiça e Conquista. <strong>Etapas:</strong> Rubi, Plasma, Soldado de Sangue, Anjo Vermelho.</p>
+                </div>
+</div>
+
+                <div onclick="mostrarImagem('https://i.imgur.com/nxWeonG.jpeg')">
+                <div class="bestiary-entry data-card">
+                    <h3 class="font-cinzel" style="color: #5d5d5d; text-shadow: 0 0 15px rgba(93, 93, 93, 0.8);">NEGRO (Komoi)</h3>
+                    <p><strong>Desejo:</strong> Oculto e Misterioso. <strong>Etapas:</strong> Sombras, Domínio Ponkoi, Emissário da Morte, O REBELDE.</p>
+                </div>
+</div>
+
+                <div class="crystaler-lore">
+                    <p>O uniforme se molda com a energia do criador e evolui com o consumo de Hexa. A ativação ocorre pela técnica **Coupa Hexagonal** e o uniforme pode sofrer **"Anomalias Bem-Vindas"**.</p>
+                    <p style="color: var(--color-hexa-blue); font-weight: bold; text-shadow: var(--glow-hexa);">"O Crysta de Kin é o corpo, o Hexa é a vida."</p>
+
+<pre style="white-space: pre-wrap; font-family: inherit;">
+1 O anjo de vermelho, branco e das sombras são uniformes criados a partir da reação entre átomos de hexas quando se chocam, criando uma espécie de metal
+de energia pura, sendo menos resistente que ferro, mas evoluindo conforme sua capacidade de armazenar hexa, pois quanto mais partículas de hexa se chocando
+mais o uniforme se fortalecera com a reação química que causa as partículas de hexa chamadas de ( átomos hexagonais) 
+
+CURIOSIDADE: o uniforme de Shelya era capaz de armazenar 10 vezes mais hexa que um uniforme comum, contendo mais de 100 canais de hexa ( veias de hexa) resultando em uma verdadeira armadura Crystaler, mais resistente que o próprio metal, resistente a facadas, lanças, flechas e qualquer coisa que tentasse o perfurar e se algo o tentasse perfurar ainda teria de atravessar a barreira de hexa invisível em volta do uniforme. Essa parede também evolui conforme sua capacidade de armazenar hexa aumenta. Tudo no uniforme gira em torno de energia hexagonal.
+
+2 O gênio Tamai sankoi percebeu que quando concentra sua energia hexagonal com meditação, ao redor de seu corpo, quase como uma roupa se formava uma aura de energia, o protegendo. Os irmãos nomearam essa técnica de Coupa Hexagonal. Logo veio a mente que se fizesse um modo das partículas de hexa se chocarem a todo momento em uma grande velocidade, aquela barreira poderia se manter sem ser necessário meditação. Otomi, tamai e komoi trabalharam juntos para descobrir uma forma, até perceberem que o hexa poderia ser armazenado em um metal raro chamado (Crysta de Kin) quase como cobre. Tamai foi quem fez o primeiro teste energizando o metal raro e percebendo que aquele metal resistia e armazenava mesmo o hexa, mas mesmo completando uma parte, a segunda parte do plano era muito abstrata. 
+Um dia, meditando sobre uma ideia, Tamai liberou uma quantidade de hexa tão inspiradora que logo foi se levantar para descarregar essas ideias que tinham vindo em sua mente através da meditação, porém! Ao tentar se levantar, Tamai bate a cabeça no que seria uma cascata paralisada de metal vermelho sobre sua cabeça. Chocado Tamai chama por seus irmãos e Otomi admira a cor e forma que o metal "Crysta de Kin" tomou.
+Depois de anos estudando uma maneira de dar forma àquilo, Tamai finalmente achou a solução e descobriu que aquela áurea de hexa formada em volta do seu corpo era o molde do uniforme e o metal Crysta de Kin era o uniforme! 
+O Crysta de Kin procurava mais hexa e se expandia, aumentando a espessura das partículas e resistência do material conforme a quantidade de hexa armazenada!
+
+3 Tamai colocou pendurado em um colar aquela peça de metal e fechou seus olhos meditando, meditando e meditando até que... Seu corpo estava coberto pelo metal, desde os pés até o pescoço. 
+Isso só foi possível por que o Metal raro tinha menos propriedade que Hexa, fazendo assim o hexa tomar conta do metal e dar vida, expandindo e moldando o metal e já que o hexa não poderia escapar daquele metal para se juntar aos outros canais de hexa que vinham do corpo humano o próprio metal caminhava até a fonte de Hexa e enfim se juntava a aura em volta do corpo formando um uniforme de Metal Crysta de Kin. Cada uniforme foi moldado conforme oque a energia emanava, uns pela justiça e conquista, formando o uniforme vermelho, outros pela cura e salvação da humanidade, formando o uniforme branco, outros pelo oculto e misterioso, formando o uniforme negro. 
+
+4 Ao patentear os uniformes os irmãos perceberam que não importa qual amuleto fosse feito e quantas vezes, a cor do uniforme sempre saia vermelha para Tamai, negra para Komoi e Branca para otomi. Sendo assim os irmãos perceberam que isso era por causa do que suas energias emanavam. Oferecendo o que chamam de "hexa infinito de Sankoi" em três peças de 100 metros de Crystal Kin foram distribuídos a energia de Tamai, outra a energia de Otomi e outra a energia de Komoi. Por isso até hoje se cria uniformes com o hexa infinito de Tamai, otomi e komoi.
+
+perguntas:
+1- A ENERGIA DE TAMAI, OTOMI e KOMOI PODEM ACABAR?: Não! Pois mesmo chegando ao fim, bastaria que recarregarem a peça Crysta de Kin com o próprio uniforme já comercializado
+2- SE A ENERGIA SE MOLDA CONFORME O HEXA DA PESSOA, PORQUE A COR NÃO MUDA MAIS?Pois a energia armazenada no núcleo de Crysta de Kin ainda é dos irmãos! e só ela seria capaz de mudar as cores
+3- COMO AS VEIAS DE HEXA SÃO CRIADAS? Quanto mais hexa for consumido pelo uniforme, mais visível a olho nu fica, formando nervos e veias de hexa brilhantes em azul.
+4- COMO ATIVA OU DESATIVA O UNIFORME? Controle de Hexa, se liberar sua energia com a técnica chamada: Coupa Hexagonal ( Tópico 6 - V 2 ) desejando materializar o uniforme, ele fará. Se repelir seu hexa o uniforme consome o hexa expelido e desativa.
+5- O QUE DESEJAR O UNIFORME MUDA?: Já ouviram que atraímos as coisas através da nossa energia espiritual? Hexa é quase isso. Atraímos o uniforme meditando nele
+6- SE EU MENTALIZAR UMA ARMA EU POSSO CRIAR?: Não! Pois lembre-se do molde de Hexa que é feito em volta do seu corpo. Não pode criar um molde imaginário de uma arma e cobrir com metal que está no seu núcleo. Claro, se quiser fazer isso vai precisar ir aos confins da terra atrás do metal Crysta de Kin. Pois o núcleo/Amuleto/Uniforme que você carrega seja em um colar ou sei lá aonde, contém a energia dos irmãos Sankoi. Nada é mais forte do que o desejo principal dos irmãos que ainda permanece preso ao amuleto crystaler, ou seja, seria impossível criar outro molde com aquele amuleto que recebe na formatura Crystaler.
+7- FOI DITO QUE O UNIFORME CONSOME O HEXA EXPELIDO, ISSO PODE MUDAR A FORMA?: Isso em si não, isso só fortalece o uniforme e aumenta a capacidade de hexa armazenado, mas...
+Há uma forma de mudar o molde do uniforme adicionando o que os Crystalers chamam de "anomalia bem-vinda". Quando se tem um desejo maior que o que está contido dentro do amuleto, sua energia expelida será consumida e começa a disputar lugar com a energia já presente no núcleo. Como no caso de você ser um demônio e usar o uniforme Crystaler, logo seu desejo é causar o caos e você sente uma sede de vingança jamais vista. Isso pode afetar o uniforme trazendo modificações aleatórias como: armamento nos braços ou até mesmo asas. Tudo depende do quão forte é seu propósito. Por isso, use com responsabilidade, pois o uniforme foi feito para te ajudar, não faça com que ele te ajude a destruir o mundo.
+
+CRIADORES:
+
+Crystaler: Tamai, Otomi e Komoi Sankoi Fillher
+Não estão mais vivos.
+
+… FAZER DOS CRUZADORES….
+Cruzadores: Kuperc Kult Fillher
+O uniforme Komodoro e a espada 
+de modelo Komodoro, criado pela mão de
+Kuperc Kult Fillher, que não está mais vivo
+ESPADAS
+
+Chi no Raysen: Espada longa, semelhante a katana mas de porte mais resistente e maior.
+Dokuhebi: Adagas de mão, simples e eficaz para combates rápidos e de fácil movimentação
+Komodoro: Espadas de porte pesado e de tamanho médio, normalmente usada pelos soldados bárbaros do sul, sadistic e as áreas montanhosas de Idra.
+
+1 - Kamsamaru, espada de Maldur
+Chi no Raysen
+
+2 - Toriak, espada de Fardan
+Chi no Raysen
+
+3 - Kiminari e Rei, adagas de Debora
+Dokuhebi
+
+4 - Pritz, adagas de Maia
+Dokuhebi
+
+5 - Shouken e Shoukai, espadas de Maiura 
+Chi no Raysen
+
+6 - Makigomai, adagas de ramura
+Dokuhebi
+
+7 - Espada do Martin
+Komodoro
+ </pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="techniques" class="section">
+        <div class="container">
+            <h2 id="topico-6" class="font-cinzel">TÓPICO 6: ARTEFATO DE COMBATE</h2>
+            <p style="text-align: center; color: var(--color-gold); font-style: italic;">"A maestria reside na dedicação e no desejo, não na linhagem."</p>
+
+            <div class="data-grid">
+                <div class="data-card">
+                    <h3 class="font-cinzel">TÉCNICAS LENDÁRIAS (RARO)</h3>
+                    <p><strong>Dragão Brilhante:</strong> Chute que manifesta um dragão.<br>
+                    <strong>Gume de Rosaria:</strong> Gume gigante invisível que corta montanhas.<br>
+                    <strong>Kurushimi no ōkoku (Reino da Agonia):</strong> Revela e destrói falhas emocionais/alma da vítima.</p>
+                </div>
+                
+                <div class="data-card">
+                    <h3 class="font-cinzel">TÉCNICAS PESSOAIS (ÚNICA)</h3>
+                    <p><strong>Shi-hin (Teletransporte Trinoita):</strong> Única de Debora.<br>
+                    <strong>Tan-Kai (Roubar Espírito):</strong> Única de Debora.<br>
+                    <strong>Shihai-tekina (Punho Dominador):</strong> Única de Mia.<br>
+                    <strong>Magnodroma:</strong> Engolir explosões. Raro - Única de Fardan.</p>
+                </div>
+
+                <div class="data-card">
+                    <h3 class="font-cinzel">DOMÍNIO KISAKI E KAMSERA</h3>
+                    <p><strong>Clã Kamsera (Dragões):</strong> HAKRAR (Atacar), SOKRAR (Parar Ataque), UKRAR (Levantar Voo).</p>
+                    <p><strong>Clã Kisaki (Animais):</strong> GAUMOR (Parar), KIMOUR (Reerguer), KAHARD (Correr).</p>
+                    <p style="margin-top: 10px; font-size: 0.9em; color: var(--color-magic-violet);">Variações como **Gaumor Hizat** (Gigantes) e **Gaumor Hemert** (Dorobos) demonstram um profundo vínculo de domínio.</p>
+</div>
+</div>
+</div>
+                <div class="data-card">
+                    <h3 class="font-cinzel">APROFUNDAR NO ASSUNTO.</h3>
+                    <pre style="white-space: pre-wrap; font-family: inherit;">
+Compostos ( para alguns que possuem ou a marca correspondente a habilidade ou usaram outra técnica para compor)
+Raro ( às vezes comum em um só clã ou nada comum)
+Comum ( técnicas que usam e ensinam em quarteis)
+Difícil porém comum ( algo que é preciso muita dedicação e treino para evoluir)
+Única ( Uma técnica criada aprimorada para uma pessoa só. Anos de muito estudo)
+
+Ching-sai ( corpo a corpo com chutes) Comum
+Zin-sai (Chutes e domínio respiratório) Comum/composto
+Dragão brilhante ( Chute extremamente raro de ser reproduzido, pois quando feito um dragão brilhante aparece) RARO
+Gume de rosaria ( gume gigante invisível que corta montanhas) RARO
+Hi=Kai ( Socos baixos e rápidos) Comum com sanguetsus
+Haken ( punho de supremacia) RARO sendo apenas comum entre Asakegayu e alguns sanguetsus
+Hichau-kai ( desfazer transe ) Composto de Karmelitra/RARO
+Ha-Uki ( manipular matéria) RARO
+Haizen ( Vários clones, apenas para a morte) RARO
+ho-kai ( Golpes rápidos, domínio de ar e ataque a pontos vitais.
+Técnica tanto para espada como corpo a corpo. Difícil porém Comum entre sanguetsus) Comum/Composto de Kin-kai e Konkai
+
+
+Kurushimi no ōkoku ( reino da agonia ) RARO e COMPOSTO
+Kam-isami ( sangue de um AKRAZI) RARO
+KonKai ( Grito de batalha, dito para revelar pontos vitais) Comum/Composto de Kin-Kai
+Kin-kai ( Grito de batalha, destravar a divindade) Comum/Composto de Ho-Kai e Kin-Kai
+Kaiten ( punho de rotação) RARO/Composto de Sankoi
+Kairon ( Varios clones para todo dominador do vento) RARO/Composto da técnica do vento
+Madrinha do vento (Socos, chutes ou golpes de espada com vento)
+Mizuna ( Desvio rápido) Comum para todos
+Pilares da dor ( O usuário revela pontos em falha GRAVE na alma da vítima como sentimentos 
+profundos e decepções as quebrando e jogando e dominando a alma da vítima ) RARISSIMO/ Composto de Ho-Kai, Kin-Kai Konkai, Trinoita ( Ou dimedroma suprema)
+Rokkaku ( punho hexagonal) RARO/Composto de Sankoi
+Rizuna ( Punho leve) RARO/Composto de Sankoi
+Sankoi ( Golpes no espírito com a palma da mão e a costa da mão, movimentos leves. Apenas podendo ser executado de olhos fechados,
+pois só assim o corpo entra em união com a mão)
+Shi-hin ( teletransporte trinoita) ÚNICA de Debora
+shinzu-kai (desfazer trinoita sanguetsu) ÚNICA de Mia e Debora
+Sanseryu-kai ( estilo sanguetsu) Comum entre sanguetsus... Mas se outro clã libertar se torna RARO
+Supremacia do dragão ( Estilo sanguetsu supremo) RARO/Composto de Sanseryu-kai
+Seryu-Kai( Dragão digno) RARO/Composto de San-Kai
+San-Kai ( Supremacia ) RARO/Composto de Seryu-Kai
+Shihai-tekina( punho dominador) ÚNICA de Mia
+Tun-hai ( soco de espírito ) ÚNICA de Mia
+Tsurume( Corte firme ) ÚNICA de Cailan
+Tan-Kai ( roubar espirito) ÚNICA de Debora
+Tan-hai ( secar matéria) ÚNICA de Debora
+Zing-hai ( Claridade de espírito) ÚNICA de Debora
+COMANDOS PARA ANIMAIS
+
+-------SOMENTE KAMSERA------------
+/*comandos dragões*/
+HAKRAR- ATACAR
+SOKRAR- PARAR ATAQUE
+UKRAR- LEVANTAR VOO
+GRAHAR- POUSAR
+
+/ CONTINUA… Vários outros comandos são executados conforme a história vai se desenvolvendo/ 
+
+
+---------------------------SOMENTE KISAKI--------------------------------
+/*comandos para animais com quem o clã mantém domínio*/
+
+ *1- Gaumor ( parar, pare de atacar, pare de andar, parar por completo )
+      VARIAÇÕES-/---/
+         1-Gigantes: Gaumor Hizat ( pare/irmã Amahu)
+         2-Dorobos: Gaumor Hemert ( Pare/irmão das pedras)
+         3-Animais Normais: Gaumor Gerz ( Pare/irmão da floresta)
+           
+           
+ *2- Kimour ( Reerguer, levantar, continuar, prosseguir no geral)
+      VARIAÇÕES-/---/
+         1-Gigantes: Kimour Hizat ( Levante-se/Irmã Amahu)
+         2-Dorobos: Kimour Hemert ( Levante-se/Irmão das pedras)   
+         3-Animais Normais: Kimour Gerz ( Levante-se/Irmão da floresta)
+         
+         
+ *3- Kahard ( correr, mais veloz, toda a potência e velocidade no geral)
+       VARIAÇÕES-/---/
+         1-Gigantes: Kahard Hizart ( Rápido/Irmã Amahu)
+         2-Dorobos: Kahard Hemert ( Rápido/Irmão das pedras)
+         3-Animais Normais: Kahard Gerz ( Rápido/Irmão da floresta)
+======================================================================
+ 
+
+
+ MAIS TÉCNICAS DE BATALHAS DOS PERSONAGENS
+
+
+
+1 Maldur: Kahuro Kamisamaru, emprestar o poder de AKRAZI para Espada
+
+2 Etanahar é um pilar de spawner de demônios, portal ou qualquer coisa que queira chamar
+Haru: palavra para ativar os pilares
+
+3 IKGAMI: Só Cailan pode fazer com Ramura, é uma espécie de drenar energia
+
+4 Magnodroma: Engolir qualquer tipo de explosão, golpe raro ( pode ser usado raras vezes) que só Fardan pode usar
+
+5 Kitoryu: o golpe letal de Maldur que funciona da seguinte maneira: Maldur diz "Hoio" saca suas duas espadas passando no inimigo, logo o tempo parece estar em câmera lenta, mas é só maldur que é rápido demais e deixa uma de suas espadas no ar, descendo a mão e pegando sua terceira espada ( Kamisamaru) e passando no inimigo, logo ativando sua velocidade extrema ( deixando o tempo em câmera lenta) pegando a primeira espada que deixou no ar passando ela na direção para baixo e guardando ela na bainha, subindo sua mão e pegando Kamisamaru no ar. Passando ela também e guarda e passando a outra espada da sua mão esquerda, parando em uma pose foda e dizendo Kitoryu
+
+6 Hoiotori é um golpe letal de Fardan
+
+7 Kamikai, cadeira de lâminas de Debora
+	
+8 Estilo sankoi de Marta
+Mizuna
+Rizuna
+Sankoi
+Tun-hai ( soco de espírito )
+
+9 Mai
+Shihai-tekina( punho dominador)
+hokkaku ( punho hexagonal)
+Kaiten ( punho de rotação)
+Haken ( punho de supremacia)
+Tun-hai ( soco de espírito )
+
+
+
+10 Isabel
+Hichau-kai ( desfazer transe )
+Kurushimi no ōkoku ( reino da agonia )
+Norisha Haizen (Norte vagante)
+
+11 Debora
+Tan-Kai ( roubar espírito)
+Tan-hai ( secar matéria)
+Shi-hin ( teletransporte trinoita)
+shinzu-kai (desfazer trinoita sanguetsu)
+Sanseryu-kai ( estilo sanguetsu)
+Mandrinha do vento
+Ching-sai
+Chin-sai
+Pilares da dor
+ho-kai
+Kin-kai
+Hi=Kai
+Dragão brilhante
+Zing-hai
+Supremacia do dragão
+Seryu-Kai
+San-Kai
+
+12 Cailan
+Olho de Ramura: Tohiro
+Kam-isami ( sangue de um AKRAZI)
+Ha-Uki ( manipular matéria)
+
+13 Fardan
+Anel: Shin-ko!
+
+14 Maiura
+Esferas de Nekauy ( esferas negras que caem do céu e explodem como calamidades
+
+======================================================================
+ 
+HIKKOI’S
+HIKKOI DA MIA:
+Mia ganha carga suprema caso esteja usando o uniforme Crystaler. Sua carga é mantida infinitamente caso acerte inimigos. Ao acertar canário ou punho Sankoi Mia rouba a alma de seu inimigo, carregando automaticamente seu otomi e podendo soltar outro golpe de super carga *INFINITAMENTE* 
+
+
+
+
+
+======================================================================</pre>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="topico8" class="section">
+        <div class="container">
+            <h2 id="topico-7" class="font-cinzel">TÓPICO 7: O MAPA E SEUS SEGREDOS</h2>
+
+            <h3 class="font-cinzel">BORDÕES DE FACÇÕES</h3>
+            <ul class="culture-list font-garamond" style="columns: 2;">
+                <li><strong>Taki:</strong> "O canto alarmante do falcão busca sedentamente sua honra!"</li>
+                <li><strong>Idra:</strong> "Que eternamente nossa honra se mantenha, a nossa força brilhe e a derrota se afogue no mar da nossa glória!"</li>
+            </ul>
+
+            <div class="data-grid">
+<div onclick="mostrarImagem('https://i.imgur.com/xcGBuT9.jpeg')">
+                <div class="data-card"> 
+           <h3 class="font-cinzel">CIDADES E PAÍSES</h3>
+                    <h4 class="font-cinzel" style="color: var(--color-gold);">IDRA: POVO IDRAEL ou IDRAEIS</h4>
+                    <ul class="city-list" style="columns: 1;">
+                        <li><strong>Capital:</strong> HosRuver</li>
+                        <li><strong>Semi-Capital:</strong> Hiverpoll</li>
+                        <li><strong>Interior:</strong> Morphill</li>
+                        <li><strong>Montanhas:</strong> Graphall</li>
+                        <li><strong>Área rural:</strong> Feizill</li>
+                        <li><strong>Porto:</strong> Krepik (Krêpik)</li>
+                    </ul>
+</div>
+                </div>
+            <div class="data-grid">
+                <div class="data-card">
+                    <h4 class="font-cinzel" style="color: var(--color-gold);">AKIRA "Misteriosa como sempre"</h4>
+                    <ul class="city-list" style="columns: 1;">
+                        <li><strong>Capital:</strong> Akira</li>
+                    </ul>
+                </div>
+                <div class="data-card">
+                    <h4 class="font-cinzel" style="color: var(--color-gold);">MAGATHA: POVO MAGATHENSE</h4>
+                    <ul class="city-list" style="columns: 1;">
+                        <li><strong>Capital:</strong> Ukart</li>
+                        <li><strong>Semi Capital:</strong> Yerka</li>
+                        <li><strong>Semi Capital 2:</strong> Katari</li>
+                        <li><strong>Metrópole:</strong> Tobrey</li>
+                        <li><strong>Metrópole 2:</strong> Hali</li>
+                        <li><strong>Porto:</strong> Luftwin</li>
+                        <li><strong>Interior:</strong> Tanvord</li>
+                        <li>**Famoso:** Garganta de Hades</li>
+                    </ul>
+                </div>
+                <div class="data-card">
+                    <h4 class="font-cinzel" style="color: var(--color-gold);">SADISTIC: POVO SADEL</h4>
+                    <ul class="city-list" style="columns: 1;">
+                        <li><strong>Capital:</strong> Ameliha</li>
+                        <li><strong>Semi Capital:</strong> Jordany</li>
+                        <li><strong>Semi Capital2:</strong> Yotany</li>
+                        <li><strong>Metropole:</strong> Gardh</li>
+                        <li><strong>Montanhas:</strong> Hinka</li>
+                        <li><strong>Interior:</strong> Sinma</li>
+                        <li><strong>Porto:</strong> Porto de Cecília</li>
+                    </ul>
+                </div>
+                <div class="data-card">
+                    <h4 class="font-cinzel" style="color: var(--color-gold);">POMMER: POVO POMERUS</h4>
+                    <ul class="city-list" style="columns: 1;">
+                        <li><strong>Capital:</strong> Nahoi</li>
+                        <li><strong>Semi Capital:</strong> Sumary</li>
+                        <li><strong>Semi Capital2:</strong> Taka no Ike</li>
+                        <li><strong>Metropole:</strong> Katzuko</li>
+                        <li><strong>Metropole:</strong> Winter</li>
+                        <li><strong>Interior:</strong> Akumatsu</li>
+                        <li><strong>Porto:</strong> Kimaru</li>
+                    </ul>
+                </div>
+                <div class="data-card">
+                    <h4 class="font-cinzel" style="color: var(--color-gold);">TRENORIK: POVO TRENRIS</h4>
+                    <ul class="city-list" style="columns: 1;">
+                        <li><strong>Capital:</strong> Ottrak</li>
+                        <li><strong>Semi Capital:</strong> Okrazi</li>
+                        <li><strong>Semi Capital2:</strong> Kribix</li>
+                        <li><strong>Metropole:</strong> Johardi</li>
+                        <li><strong>Metropole:</strong> Johanto</li>
+                        <li><strong>Porto:</strong> Prokazis</li>
+                        <li><strong>Interior:</strong> Mortazi</li>
+                        <li><strong>Jilardia:</strong> Manto dracomante ou QG Dracomante</li>
+                    </ul>
+                </div>
+                <div class="data-card">
+                    <h4 class="font-cinzel" style="color: var(--color-gold);">OUTRAS</h4>
+                    <ul class="city-list" style="columns: 1;">
+                        <li><strong>Cidade celestial:</strong> Akrazis</li>
+                        <li><strong>Cidade inferior:</strong> Karceres</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <h3 class="font-cinzel">LUGARES FAMOSOS</h3>
+            <ol class="culture-list" style="columns: 1;">
+                <li><strong>Trigault:</strong> O Hospital mais famoso de Idra e de Ramura inteiro. La são formado os melhores medicos, uma verdadeira referencia no assunto medicina, tecnologia e avanço medico.</li>
+                <li><strong>Celeiro Luffer (Akira):</strong> Em Akira há vários pastos e celeiros de criação animal, mas o mais conhecido é o da família Luffer, o mais lucrativo e com o maior número de animais.</li>
+                <li><strong>Garganta de Hades (Magatha):</strong>  Um grande precipício que os magathenses usavam para lançar seus  cadáveres. Esse lugar era usado até mesmo como tortura, pois não era certeza de que morreria da queda, mas sim com o risco de animais e infecções pois o posso jazia lotado de cadaveres em decomposição. Caindo e batendo contra as pedras, criavam-se feridas que poderiam e vão te levar a morte lenta e dolorosa.</li>
+            </ol>
+        </div>
+    </section>
+
+    <section id="topico9" class="section">
+        <div class="container">
+            <h2 id="topico-8" class="font-cinzel">TÓPICO 8: CULTURA DE RAMURA</h2>
+
+            <div class="data-grid">
+                <div class="data-card">
+                    <h3 class="font-cinzel">OBJETOS E NOMENCLATURAS</h3>
+                    <ul class="culture-list" style="columns: 1;">
+                        <li>**Caixa de Música Simples**</li>
+                        <li>**Lírico:** Caixa de Música (mais cara)</li>
+                        <li>**Poizon:** Caixa de Música (de Rico)</li>
+                        <li>**Gonah:** Tabuleiro de Perguntas (Jogo)</li>
+<pre style="white-space: pre-wrap; font-family: inherit;">
+OBJETOS E COMO SÃO CHAMADOS 
+
+Caixa de música: Caixa de música simples
+Lírico: Caixa de música um pouco mais cara
+Poizon: Caixa de música de Rico
+Gonah: Tabuleiro de perguntas
+Conduta de batalha: Se for lutar de forma justa, as duas mãos devem estar na espada, ou se usa a espada de duas mãos como as feitas para uso de duas mãos. Agora é considerado desonroso e maldito empunhar duas espadas a qual não foram feitas para serem combinadas, como as de modelo de uma mão apenas ou mais desonroso ainda é lutar com uma dessas espadas em uma mão e a outra mao também sendo utilizada para empurrar ou atrapalhar o oponente. Lembrando que estamos falando das feitas para empunhadura com as duas mãos em uma única espada. Recapitulando: espadas para uso em cada mão são aceitas, mas espadas longas de modo a se usar as duas mãos juntas no mesmo cabo não podem ser combinadas ou usadas em uma só mão, isso mostra amadorismo e é desonroso pois uma espada pesada se impunha com as duas mãos e duas espadas leves se impunha uma em cada mão
+
+
+MEDICINA-REMÉDIOS
+
+Na medicina os remédios são feitos de extrato de plantas e postos em pequenos frascos de vidro. Pela pouca produção de frascos de vidros, os remédios foram se tornando algo caro de mais e raro de se ter.
+
+1 -  CAZURINA: apesar do nome estranho, esse remédio não é feito de urina, pelo contrário, ele é um anti-bactericida para feridas expostas e quando ingerido; trata doenças leves que tenham procedência bacteriana.
+
+2 - RESAMOL:  Uma anestesista, também usada para feridas expostas. Sua fórmula se origina da planta Samol, nativa das montanhas de Hinka, em Sadistic. Samol é conhecida pelo forte poder anestésico, podendo adormecer o corpo todo se for digerido.
+
+
+
+
+
+
+BRINCADEIRAS
+
+
+
+1 - GONAH: Gonah é um jogo onde se tem um tabuleiro e até quatro peças, podendo jogar até com quatro pessoas. O tabuleiro Goudah é circular e grande, posto no chão da sala para ser jogado, acompanhado de 124 cartas contendo números, sinais de matemática (dividir, subtrair, somar e multiplicar). Tirando as cartas símbolos temos 120 cartas com números, começando com a sequência de 1 a 9 e depois alguns números sortidos como      ( 19, 27, 49, 0, -19, -27, -49. *Não segue essa ordem mas é isso que quero passar* e entre outros. Dependendo do carteado podemos encontrar até o 120)
+            
+
+  COMO JOGAR?: No meio do Gonah ha um ponto, chamado de Sezu. E no resto do tabuleiro há uma trilha em espiral com ao todo 200 quadradinhos em fileira, que leva ao ponto central do tabuleiro ( o Sezu). Esses quadradinhos representam as casas que vamos andar. Alguns desses quadradinhos são marcados com buffs, ou seja, você tem o direito de andar mais dez casas à frente ou até 20 casas à frente. E outros contém d-buffs que te impedem de continuar por 3 turnos do seu adversário ou até mesmo te regredir para trás em dez casas ou até 20 casas ( lembrando que o número de casas citados aqui é só um exemplo para explicação) As regras são básicas, Eu estou possuindo a peça amarela e meu adversário a peça vermelha: começamos do quadrado 0 que é o primeiro quadrado 
+da trilha em espiral que leva ao sezu. Então decidimos quem começa e o que começar tem que pegar duas cartas do carteado. Se ele tirar a carta 5 e outra 5 ele anda 10 casas, agora se ele tirar a carta 5 e um símbolo matemático como +, x, /. Ele terá que esperar pegar outra carta do carteado e somar conforme seu símbolo matemático. O resultado da conta é quantas casas terá que andar. Agora se por um acaso ele pegar uma carta 8  e outra com o símbolo de subtrair ( - ) ele não jogará por 8 turnos e sim... Se por azar ele pegar 120 e o subtrair. Não jogará por 120 turnos kkkkk O'Que resulta na sua derrota iminente. O jogo é simples, espero criar ilustrações para os que não entenderam
+ 
+======================================================================
+ 
+
+
+
+
+COSTUMES e CARACTERÍSTICAS ÚNICAS
+
+1 - COSTUME: Itsuke tem o costume de sempre falar ORA antes de alguma frase.
+              
+2 - Fardan Ruver: Fardan tem tatuagens no corpo que contam sua história além das marcas de maldição
+
+3 - Debora Koda:
+  *SIGNIFICADO DO NOME: Seu nome tem um significado traduzido da língua akrazi
+                           1-KODA: Luz do entardecer
+                           2-HIOTA: Lirio negro: 
+(Sanguetsus acreditam que o lirio negro transmita paz e sorte, porque ele nasce nos pantanos e nos lugares aonde o sol quase não alcança. Mas o significado muda para o resto que assemelha o Lirio negro ao azar, morte ou até maldição justamente pelos dois significados:
+            1-AZAR DE NASCER DO PANTANO 
+            2-AMALDIÇOADO POR NUNCA RECEBER A LUZ DO SOL DIRETAMENTE
+
+======================================================================
+
+IDIOMAS
+
+1 - AKRASANO: Língua dos Akrazis ( idioma bem antigo)
+
+2 - AFAR: Língua dos elfos ( Antigo porém ainda cultivado entre eles)
+            
+3 - TRÁIOL NOVO E ANTIGO: Tráiol antigo é o primeiro idioma falado por Sadistic que foi a primeira capital de Ramura. Os Krauller ( habitantes do território de Sadistic) costumavam se comunicar com esse idioma. Com o crescimento de Sadistic houve uma guerra que separou os povos e que consequentemente levou a criação de outros países como Magatha, Pommer e Etc… Um novo idioma surgiu, parecido com o Antigo Tráiol agora chamado de Tráiol novo ou Novo Tráiol Que é uma aprimoração do tráiol antigo, convertendo gírias antigas e dialetos para a modernidade ( Que não é muito) mas é um idioma mais sofisticado e rápido, encurtando frases longas para frases curtas com o mesmo significado. Hoje todos falam o Novo Tráiol mas alguns idosos, Kraullers ou Nahai ainda praticam o antigo Tráiol
+
+     * ALGUMAS PALAVRAS EM TRÁIOL ANTIGO: 
+  1 - LIPRUGIO: Foi mencionado muitas vezes como na vez que Zain xinga o oficial escrivão da Taki. O significado de Liprugio é ( nojento, escória, pedaço de lixo e assim vai...).  O significado de Idrances é (Idrael que é o nome usado para pessoas de Idra como Magatha e os magathenses) Zain chama o oficial de IDRANCES LIPRUGIO que significa ( Pedaço de Lixo de Idrael)
+---------------------------------------------------------------------------------------------------------------------------              
+
+ 1 - GÍRIAS E PALAVRAS. Em ramura as coisas podem ser chamada de modo diferente como:
+     * REFEIÇÕES: O Café da manhã é chamado de: Desjejum, café da manhã ou Mihao que significa Mingau. O almoço é chamado de: Almoço ou Caetê que significa (A refeição mais importante). A janta é chamada de: Jantar ou Panchoo que significa (A refeição menos importante)
+                  
+                  
+     * FAMÍLIA: Para os Sanguetsus mais antigos, o pai deve ser chamado de Onã e a Mãe deve ser chamada de Uzê. Demonstrando máximo respeito. Mas como a mistura entre sanguetsus e pessoas de outros clã foram acontecendo começou a ser raro famílias sanguetsus usarem Onã para definir o pai e Uzê para mãe. Pois muito se mistura como uma hora chamar uze e outra hora sem perceber chamar de mãe ou mamãe.
+                
+                     1-IRMÃ e IRMÃO: Uzou e Izei
+                     2-AVÔ E AVÓ: Koz e Gao                 
+                  
+                  
+---------------------------------------------------------------------------------------------------------------------------                
+
+ PALAVRAS AKRAZIS DO ESPÍRITO DA IRA: 
+Os fanáticos por magia das sombras são chamados de  "PROFARIS" que significa profano em Akrazi.
+
+     *"Kamsamaru... Kamsamaru...": Acontece logo no começo da história onde Maldur está tentando fazer uma lavagem cerebral com Fardan para ele buscar sua espada e o reviver, pois sabe o quanto fardan é frágil e sempre pende para o lado da ira. Kamsamaru significa ( Desejo de "Kam" vento devastador "Samaru") *"Kam, Samaru, Ikgard O homai Samaru": Também tem a que em Akrazi significa ( O pó "Ikgard" Se tornará  "O Homai" vento devastador "samaru" ) 
+                                                                                               
+   
+---------------------------------------------------------------------------------------------------------------------------
+CALENDÁRIO
+
+  MESES E FERIADOS
+Em ramura o nome dos meses são diferentes, mas fácil de memorizar
+
+    1-Kaito: Primeiro mês }===={ Dia 01 o Último dia do Taka no Ike
+    2-Juno: Segundo mês
+    3-Panzu: Terceiro mês }===={ Dia 20 Taka no Ike dos Akiras == Dia 13 foi o ataque a Idra
+    4-Lubra: Quarto mês
+    5-Westa: Quinto mês
+    6-Alda: Sexto mês
+    7-Saol: Sétimo mês
+    8-Gael: Oitavo mês
+    9-Luna: Nono mês
+  10-Wisa: Décimo me
+  11-Xair: Décimo primeiro mês
+  12-Perz: Decimo segundo mes }===={ Dia 12 véspera e preparativos para o Taka no Ike 
+
+
+---------------------------------------------------------------------------------------------------------------------------
+CULTURA MILITAR
+
+ 1 - PATENTE DOS SOLDADOS: Dividido em três elos da corrente para cada patente igual: Terceiro coronel, Segundo coronel e Primeiro coronel subindo para primeiro General logo em seguida )
+                              1 ALTA: General
+                              2 MÉDIA: Coronel
+                              3 BAIXA: Varão
+                              4 COMEÇO: Soldado
+
+======================================================================  
+</pre>
+                    </ul>
+                </div>
+                <div class="data-card">
+                    <h3 class="font-cinzel">MEDICINA E REMÉDIOS</h3>
+                    <ol style="padding-left: 20px;">
+                        <li><strong>CAZURINA:</strong> Anti-bactericida para feridas expostas.</li>
+                        <li><strong>RESAMOL:</strong> Anestesia, originária da planta Samol (Montanhas de Hinka).</li>
+                    </ol>
+                </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="topico11" class="section">
+        <div class="container">
+            <h2 id="topico-9" class="font-cinzel">TÓPICO 9: REGIMENTOS MILITARES</h2>
+            <div class="data-grid">
+
+                <div class="regiment-entry data-card">
+                    <h3 class="font-cinzel" style="color: var(--color-gold);">1 - TAKI (ASSASSINOS)</h3>
+                    <pre style="white-space: pre-wrap; font-family: inherit;"> 
+ O QUE SÃO:: Grupo de assassinos do governo criados por Kyou em Idra mas 
+             popularizado por Sammuel.
+
+ COMO LUTAM:: Takis são assassinos silenciosos que apenas servem o rei.
+              Cada assassino é proibido de viver sua antiga vida depois 
+              de se aliar a Taki, se tornando uma nova pessoa.
+             
+ FORMAÇÃO E LÍDER:: Na taki, o líder vai depender de cada missão,
+              onde é decidido pelo corpo maior (diretor da Taki)
+              quem ficará na liderança até a missão acabar. depois
+              de decidido o líder, nada pode substituí-lo até o fim da 
+              missão, mas caso a missão der errado, haverá punição severa 
+              ao líder. 
+              Os líderes são escolhidos por tres pontos
+                          1- FORÇA
+                          2- OBEDIENCIA
+                          3- ESCOLHAS EM COMBATE  
+               caso for escolhido para ser líder em mais de 10 missões seguidas, 
+               receberá uma medalha por isso e acumulando medalhas tomara o
+               posto de chefe do seu esquadrão permanentemente. Normalmente
+               Cada esquadrão segue o padrão de 8 soldados, mas pode variar.         
+</p>
+                </div>
+
+                <div class="regiment-entry data-card">
+                    <h3 class="font-cinzel" style="color: var(--color-gold);">2 - CRYSTALER (MAGOS/LINHA DE FRENTE)</h3>
+                    <pre style="white-space: pre-wrap; font-family: inherit;"> O QUE SÃO:: Grupo de lutadores e magos da linha de frente nas batalhas.
+              Revivido através de antigas tradições de pergaminhos onde diziam 
+              que meio humanos, impuros (Azuras) deveriam ter um regimento separado. 
+             
+
+COMO LUTAM:: Os Crystalers lutavam com seu poder nato e armaduras 
+              improvisadas de Ferro, pois suas vidas não eram tão importante,
+              os Reis antigos criaram este regimento e fizeram ele ser da linha de 
+              frente já por esse motivo. Eles queriam que todos os Azuras fossem
+              eliminados, mas mesmo na linha de frente, depois de todas batalhas 
+              o grupo com maior número de soldados vivos sempre eram os
+              Crystalers. Por mais de muito úteis, Crystaler não tinham a fama que
+              mereciam: Eram chamados de Demônios, impuros E Indignos até o
+              tempo antigo de Ramura, mas... O tempo foi se passando e Crystaler
+              se tornou um regimento menos odiado, alcançando os olhos dos mais
+              altos gênios de Ramura: Os irmãos Tamai, Otomi e Komoi que com dó
+              dos soldados irem a frente de batalha apenas com armaduras fracas,
+              criaram os uniformes especiais que armazenam energia HEXA e 
+              se molda conforme o dono:
+                  1- DONO FORTE MAS LENTO: UNIFORME LEVE E DINÂMICO
+                  2- DONO FRACO E RÁPIDO: UNIFORME RESISTENTE E FURTIVO
+              Os uniforme, desenho, capacidade de hexa e atributos vão de acordo 
+              com o dono do uniforme, sendo ele bravo, alegre, chato, tudo isso 
+              afeta negativamente ou positivamente o seu uniforme, se melhorar 
+              seus atributos pessoais, com o tempo seu uniforme vai evoluindo junto
+              com você. Os mestres da academia Crystaler avaliam sua experiência 
+              por 2 anos e na sua formatura lhe entregam um dos três uniformes: 
+              Tamai, otomi e Komoi. Sendo o Komoi opcional, apenas se 
+              deseja canalizar a magia das sombras. Komoi é o menos escolhido pois  
+              normalmente para se tornar um Crystaler de respeito devemos deixar 
+              a magia das sombras e se aliar a Hexa ( A magia filtrada) 
+
+               1- KOMOI É O UNIFORME NEGRO, ESCOLHIDO POR QUEM 
+                   PREFERE MAGIA DAS SOMBRAS. --O REBELDE
+
+               2- TAMAI É O UNIFORME BRANCO, ESCOLHIDO PELO MESTRE
+                   CONFORME SEU DESEMPENHO --ANJO DE LUZ 
+
+                3- OTOMI É O UNIFORME VERMELHO, ESCOLHIDO
+                    PELO MESTRE CONFORME SEU DESEMPENHO 
+                    --ANJO DE SANGUE
+          
+FORMAÇÃO E LÍDER:: Os líderes Crystalers normalmente são os que mantêm 
+              comunicação direta com o Rei, fazendo reuniões e recebendo, ordens,
+              medalhas e designações para seus soldados diretamente do rei.  Como na 
+              época antiga o objetivo era apenas matar todos os crystalers os líderes
+              crystalers eram nomeados como líder de região: O líder de região 
+              comanda permanente todo o regimento do continente, não só um grupo
+              provisório como na Taki. O líder de região ou chefe do regimento, pode
+              escolher até dois braços direitos para ajudá-lo nas decisões em campo,
+              os chamados (Wijack).
+                    
+              Na batalha os Crystalers abrem caminho para todo o resto do exército.
+              Chegando horas ou até dias antes do resto da tropa. destruindo,
+              matando, salvando e preparando o caminho para a fortaleza. Caso a 
+              cidade tiver proteções exageradas que dificultem a entrada, são
+              liberados a ruptura da fortaleza com os cabeças de pedra ( dorobo) 
+                    
+              No regimento Crystaler não existem apenas soldados designados a
+              matar, também há os (Ekos) ou: Médicos de batalha, designados para
+              suporte de tropa. Agora para memorizar as posições:
+
+               1- LÍDER: CHAMADOS DE HAWKER
+
+               2- WIJACK: CHAMADOS UM DE BRAÇO DIREITO 
+                   E OUTRO DE BRAÇO ESQUERDO
+
+               3- EKOS: CHAMADOS DE CURANDEIRO OU MÉDICOS
+                   DE BATALHA, DANDO SUPORTE ÀS TROPAS
+
+               4- MIHAWK'S: OS ATACANTES DA BATALHA, 
+                   LUTADORES E MAGOS EXPERIENTES
+                    
+                           
+Mesmo popularizado, ainda há uma 
+porcentagem que tem preconceito com Crystalers. 
+ </p>
+                </div>
+
+<div class="regiment-entry data-card">
+    <h3 id="tankers3" class="font-cinzel" style="color: var(--color-gold);">
+        3 - TANKERS (QUEBRA-BARRICADAS)
+    </h3>
+
+    <pre style="white-space: pre-wrap; font-family: inherit;">
+O QUE SÃO:: Grupo de quebra barricadas, composto criaturas gigantes 
+              raras chamadas (dorobo) e soldados do clã Kisaki que são os únicos
+              capazes de dominar e conversar com as criaturas. As pessoas do clã
+              Kisaki são raras assim como os dorobos que tem sua gestação dentro
+              de 10 anos e para atingir o tamanho ideal, mais 10 anos. Mas o clã
+              kisaki não se limita apenas em se comunicar com dorobos, eles podem 
+              conversar com todos os tipos de animais selvagens, não se enganem 
+              que eles podem falar com os dragões porque dragões não são animais 
+              selvagens e sim criaturas das trevas.
+             
+              Antes de cada batalha os soldados devem acordar seus dorobos
+              o chamando com a linguagem que apenas os animais ( dorobos) 
+              conseguem entender. Como são animais místicos, eles não precisam
+              comer, beber água ou até mesmo "ir ao banheiro". Passando a maior 
+              parte do tempo dormindo até que seja despertado para a batalha. 
+              CURIOSIDADE: Mesmo não sentindo fome ou sede, os soldados 
+              descobriram que os dorobos adoram frutas.
+             
+              A cada dez anos depois do nascimento de um dorobo surge uma 
+              pedra, nomeada como: pedra mãe que de dentro dela surge um 
+              filhote de apenas 20 centímetros. 
+
+                  -COMO ELES SABEM QUANDO OU ONDE ESSA PEDRA VAI NASCER?-
+
+              Os dorobos despertam do sono sem o comando de voz do soldado
+              e vão direto ao local onde a pedra vai aparecer. Os vigias seguem 
+              os dorobos e coletam a pedra mãe. Há três etapas para que o 
+              dorobo se torne adulto:
+
+                     1- MADEIRA: DOROBO QUE DESENVOLVEU 
+                         10% Até 60% DO CRÂNIO REFORÇADO 
+                         ( CAPAZ DE 1 CABEÇADA FRACA)
+
+                     2- CRAVO: DOROBO QUE ESTÁ COM 70% Até
+                         90% DO CRÂNIO REFORÇADO 
+                         ( CAPAZ DE 1 CABEÇADA FORTE)
+
+                     3- MARRETA: DOROBO VETERANO, COM 
+                         100% DA FORMAÇÃO CRANIANA 
+                         REFORÇADA. ( RUPTURA IMEDIATA)
+ 
+ COMO LUTAM:: Os Tankers normalmente não são feitos para luta, apenas
+              entram na batalha para ruptura de fortalezas por sua resistência, 
+              pois mesmo os dorobos sendo grandes e fortes, ainda são muito
+              lentos. Sua presença em uma batalha é muito importante, pois 
+              mobiliza todos os regimentos para que defendam os pontos fracos.
+              Perder um dorobo em batalha pode gerar um desfalque gigantesco
+              no reino.
+              
+
+
+              O líder carregando o dorobo marreta também leva como 
+              companheiro o olheiro, que chamam de Kioha! O kioha tem a 
+              responsabilidade de observar lá de cima os arredores do terreno, 
+              procurando atividade suspeita ou até mesmo sendo avisado de 
+              emboscadas pelos Haddaz que ficam metros afastados das tropas.
+   
+   
+FORMAÇÃO E LÍDER:: A formação Tanker é precisa e simples, sendo 
+              posicionada no meio do anel composto por Cruzadores. No momento
+              do ataque a fortaleza ou melhor chamando "as cabeçadas" os 
+              cruzadores se agrupam criando muros protetores, abrindo caminho 
+              para que os dorobos peguem impulso e corram sem serem atrapalhados.
+                    
+              Ser atrapalhado ou atingido no tendão poderia levar a uma queda que  
+              impossibilitaria os dorobos de caminhar levando seus líderes a 
+              sacrifica-los. Cada batalha normalmente precisaria de apenas um 
+              dorobo, mas são levados três para caso algo der errado no caminho:
+
+                      1- O LÍDER. CARREGANDO O DOROBO MARRETA
+                          PARA RUPTURA DE BARRICADA. TAMBÉM NO 
+                          GARUPA HÁ O KIOHA (OLHEIRO)
+
+                      2- O ALA: CARREGANDO O DOROBO CRAVO CASO
+                          O LÍDER MORRA, O CRAVO ENFRAQUECE A 
+                          BARRICADA PARA QUE O:
+
+                      3- O HOOK: CARREGANDO O DOROBO MADEIRA, 
+                          PARA DAR A CABEÇADA MAIS FRACA PORÉM 
+                          EFICIENTE QUE DERRUBARÁ A BARRICADA 
+
+CONTINUA
+    </pre>
+</div>
+
+
+                <div class="regiment-entry data-card">
+                    <h3 class="font-cinzel" style="color: var(--color-gold);">4 - CRUZADORES (DEFESA/RESISTÊNCIA)</h3>
+                    <pre style="white-space: pre-wrap; font-family: inherit;"> O QUE SÃO?:: Grupo de soldados de extrema importância na tropa. Cruzadores 
+              são soldados chamados de pedras por sua grande força e resistência em
+              batalha, também protegendo os preciosos tankers. Ao nascer um homem
+              ou mulher com genética boa e boa resistência é cultivado um cruzador
+              mirim. Eles costumam entrar por conta própria no regimento e alguns por
+              indicação familiar. 
+              
+              Mesmo sendo pessoas relativamente normais, os cruzadores tem uma
+              força que deve ser chamada de "sobre-humana" sendo capaz de 
+              levantar mais de 10 vezes o seu próprio peso, lembrando que a 
+              A maioria dos Cruzadores pesam em média de 120 a 200 kilos. Em ramura
+              a média de altura considerada "comum" é de 2,54 metros de altura e 90 
+              quilos a 2,80 metros de altura e 100 quilos mas os cruzadores podem 
+              chegar a medir 3,20 e 140 quilos a 3.60 e 200 quilos. Esse peso pode 
+              enganar muita gente às fazendo pensar que os cruzadores são obesos
+              mas estão erradas pois o peso desses soldados vem da massa muscular
+              e ossos que compõem o corpo sobre-humano deles.
+              
+              muito pesado e alto, mas... Há um objetivo em tudo isso e o objetivo é:
+              Carregar o peso de suas armaduras e armas. Cada Cruzador leva um 
+              conjunto de armadura sofisticada feita de ferro puro, uma espada 
+              Komodoro e um escudo, pesando ao todo 120 quilos, sendo 50 quilos da 
+              armadura, 30 quilos da espada e mais 40 quilos do escudo. 
+              
+              As armaduras, lanças, espadas e escudo de modelo Komodoro usadas
+              pelos cruzadores foram criadas por um gênio de ramura como os irmãos
+              otomi, tamai e komoi. Esse gênio era Kuperc kult Fillher, um artesão e 
+              ferreiro da forja real de Ukart na era antiga de Ramura. 
+ 
+ 
+ COMO LUTAM?:: Os cruzadores vão a batalha para defender e repelir ataques 
+              aos dorobos, lembrando que pelo peso e resistência em batalha, os 
+              cruzadores podem repelir até mesmo ataques de catapultas médias
+              com suas técnicas defensivas da parede de escudo. Em dias calmos, 
+              caso um preso muito procurado ou um político muito importante for
+              transferido ou convocado de uma região a outra, um grupo de cruzador
+              vai junto para a escolta. 
+              
+              
+ FORMAÇÃO E LÍDER:: Nas tropas os cruzadores tem apenas um líder e esse 
+              líder não vai a batalha com eles apenas da as ordens e as coordenadas
+              antes das tropas saírem do quartel general.
+                    
+              A formação em batalha dos cruzadores podem variar, quando os
+              dorobos são requisitados os cruzadores usam a tática defensiva 
+              chamada de "Traquéia de gorila" que consiste em ficar ao redor dos 
+              dorobos até que cumpram a ruptura e voltem ao QG. 
+                    
+              Já quando não ha Dorobos na missão, os cruzadores agem de forma 
+              ofensiva, assumindo a formação chamada de "Dente de Sabre". Todos
+              Os soldados colocam os escudos à frente e suas lanças entre os vãos. 
+              Nada pode pará-los quando começam a marchar, atropelando e 
+              destruindo o que tiver pela frente. CURIOSIDADE: Cruzadores tem o 
+              costume de cantar hinos de batalha enquanto marcham sendo na
+              formação dente de sabre ou na formação traqueia de gorila.
+</p>
+                </div>
+            </div>
+                <div class="regiment-entry data-card">
+                    <h3 class="font-cinzel" style="color: var(--color-gold);">4 - IKARUS (ARQUEIROS FURTIVOS)</h3>
+                    <pre style="white-space: pre-wrap; font-family: inherit;"> O QUE SÃO?:: Os Ikarus são um grupo furtivo de arqueiros humanos habilidosos. 
+
+COMO LUTAM?:: O objetivo dos ikarus nas batalhas é destruir qualquer armadilha
+              e matar olheiros que estejam ao redor das tropas ou a frente delas
+              prontos para emboscar. Caso matar ou destruir for impossível os
+              ikarus avisam o resto do grupo através do Kioha no dorobo chefe
+              
+FORMAÇÃO E LÍDER:: No grupo há um líder como nos Crystalers. Esse líder
+              é o ( Chamim ) que ao entrar nesse posto só será substituído se 
+              morrer ou adoecer. Os ikarus andam a esquerda e à direita do 
+              Exército, sempre a metros de distância das tropas. Eles são as barreiras
+              protetoras. Caso a barreira foi rompida e o grupo for atacado, o ikaru
+              com o apito (Zumim) avisara o Kioha para que o resto das tropas 
+              mudem de curso ou se agruparem em uma só região para protegerem 
+              os dorobos caso for uma emboscada muito grande. 
+                    
+              O Zumim mesmo sendo reconhecido por arqueiro do apito, não é o 
+              único a carregar um. Todos os Ikarus carregam um apito caso o Zumim
+              for morto, mas apenas o Zumim tem a função de apitar.
+                    
+              Agora, apenas para gravar os nomes:
+                       1- CHAMIM: LÍDER DO REGIMENTO IKARUS
+                       2- ZUMIM: O ARQUEIRO COM O APITO
+ </pre
+        </div>
+</div>
+
+                <div class="regiment-entry data-card">
+                    <h3 class="font-cinzel" style="color: var(--color-gold);">4 - KIMERAS (ARQUEIROS ELFAS DE LYORDIA)</h3>
+                    <pre style="white-space: pre-wrap; font-family: inherit;"> O'QUE SÃO?:: São um grupo de arqueiras elfos de Lyordia composto apenas
+              por mulheres
+ 
+COMO LUTAM?:: As Kimeras lutam para defender Lyordia e exploram os 
+              redores de Ramura, são as únicas com permissão para atravessar
+              Os portais de lyordia que fazem conexão com ramura. Elas usam 
+              um peitoral leve de esmeralda e uma túnica larga com um capuz
+              por baixo, uma calça grudada para não atrapalhar e botas de
+              couro leve para preservar a movimentação furtiva. As Kimeras 
+              usam arcos de madeira e flechas também de madeira com a ponta
+              de esmeralda, podendo conter veneno caseiro.
+               
+FORMAÇÃO E LÍDER:: No grupo de kimera há a líder que lidera aquele 
+              regimento até sua morte. Depois de morta o posto é passado para 
+              a Kimera "ponta de flecha" ou seja, a mais experiente em todos os 
+              aspectos sendo eles:
+                           1- FATALIDADE EM COMBATE CORPO A CORPO
+                           2- RESILIENCIA
+                           3- FURTIVIDADE
+                           4- PONTARIA
+              No grupo de kimera há apenas três posições, tirando essas tres o 
+              resto são quimeras comuns ( afar é o idioma traduzido)
+                           1- SAGKINO = PONTA DA FLECHA: COMO DITO ANTES,
+                           A MAIS EXPERIENTE DENTRE AS QUIMERAS
+
+                           2- SAGOKOPO = CORPO DA FLECHA: A APRENDIZ 
+                           PESSOAL DA PONTA DA FLECHA        
+
+                           3- SAZIKO = PENA DA FLECHA: A APRENDIZ PESSOAL
+                           DÁ CORPO DE FLECHA
+ </pre>
+</div>
+    </section>
+
+
+    <section id="topico-10" class="section">
+        <div class="container">
+            <h2 id="topico-10" class="font-cinzel">TÓPICO 10: MAGIA HEXA E DAS TREVAS</h2>
+
+            <h2 class="font-cinzel" style="margin-top: 60px;">O'QUE É MAGIA DAS SOMBRAS E HEXA?</h2>
+            <div id="trama-principal">
+<pre style="white-space: pre-wrap; font-family: inherit;"> 
+
+ 1- A magia foi a muito tempo proibida, pois apenas seres místicos tinham a responsabilidade de usar magia sem destruir uns aos outros. Já o ser humano quando descobriu que poderia usar magia também, destruir cidades, matou pessoas e trouxe o inferno a terra! Por esse e outros motivos a magia foi proibida e quem usasse magia seria decapitado! Com o tempo a pena foi diminuindo para prisão até que diminuísse para ódio e desprezo. Mas como iríamos saber se nosso irmão, amigo ou pai é ou não usuário de magia?
+    
+O corpo humano reage de forma comum ao usar ou praticar magia, mas há um sinal importante a ser percebido, as marcas! Algumas fáceis de esconder e outras nem tanto. 
+    
+As marcas podem aparecer tanto no rosto quanto em qualquer lugar do corpo que se possa imaginar. Os nomes das marcas são divididos em variações.
+       1- PONKOI: MARCAS REBELDES. RABISCOS PONTIAGUDOS E COMO 
+           LABAREDAS PELO CORPO!
+
+       2- GOKKOI: MERCADO DA REBELIÃO. MARCA RECEBIDA AO SE ALIAR 
+           A UM QUE POSSUA A MARCA MATRIZ
+
+       3- RAKKOI: MARCAS ORDENADAS. MERCADO SE DECIDIR APRENDER
+           MAGIA. A CADA EVOLUÇÃO NA TÉCNICA DE MAGIA, OUTRA MARCA 
+          NASCERA
+ 
+       4- HIKKOI: MARCAS SIMBÓLICAS. CARREGANDO SÍMBOLOS DE PODER
+           E SITUAÇÕES ANTIGAS DE AKRAZIS
+    
+Sabemos que cada clã possui uma marca própria, mas poucos se rendem à magia, pois sabem que isso marcará seus corpos com a marca de seu clã. Logo quando decide aprender magia seu corpo lhe responde, fazendo nascer a marca dependendo da 
+magia que aprendeu. 
+    
+As Ponkois aparecem caso decidam aprender magia das sombras ou algum tipo de magia proibida. Como no caso de Fardan ou Debora que carregam em seu próprio clã a magia proibida. Debora Carrega Trinoita, o olho das dimensões e Fardan carrega Kidorama, o reino espelhado. No reino de Akrazi não só Trinoita e Kidorama foram amaldiçoados, mas também Magatha do clã Fillher.
+    
+Voltando às marcas e seus significados.
+    
+As Gokkois apareceram caso se aliar a uma pessoa que já tenha a marca matriz em seu corpo.
+
+Como conseguir a marca matriz? Usarei o exemplo de Maiura e Kyou que mataram o rei de Idra! Mesmo sendo "sem querer." Ao matar o pai de maiura, kyou manchou não só suas mãos de sangue mas sua alma também foi marcada como: alma de rebelião. O ato de matar seu próprio rei ou seu próprio mestre pode desencadear o nascimento da marca Gokkoi que segue o rastro da rebelião. Por esse motivo, todos que se aliaram ao regimento Taki criado por Kyou, herdaram a marca Gokkoi em seus rostos, alertando a todos que eles são aliados da rebelião. As Rokkos apareceram caso decidissem aprender magia filtrada (domínio de hexa) muito usado pelos Crystalers. Já sabemos que cada clã tem sua marca, mas sabemos também que ela só pode aparecer em seu corpo caso decida aprender magia. As rokkoi no entanto, diferente das Ponkois, são marcas "comuns" para todos os Crystalers que dominam hexa! E valendo para todas as marcas agora: A evolução das técnicas usando magia afeta nas quantidades de marcas. Quanto mais aprender, mais marcas terá ( lembrando que a regra serve para todas as marcas)
+    
+As Hikkois são citações de uma leitura do seu poder que são gravadas em seu corpo com símbolos da linguagem akrazi. Mas o que Hikkois tem de diferente das outras? Porque elas tem muita coisa… Okay, vou explicar! Os Hikkois são símbolos que guardam seu poder ao todo, colhendo um pouco de cada marca de seu corpo, cada magia aprendida e cada emoção sentida. Ódio, amor, tristeza, poder e vigor, tudo acumulado em uma só marca.
+Ao dizer o nome da marca em voz alta, você libera seu poder supremo, sendo ele diferente para cada um que possui a marca. Se quer exemplos mais detalhados procure pelo tópico "HIKKOI DOS PERSONAGENS"  Como faço para conseguir uma Hikkoi? Seja um usuário de magia de longa data, acumule experiência e a marca te escolherá!
+    
+LEMBRANDO DE TODOS AS MARCAS PARA TODOS OS CLÃS:
+    
+    1 TRINOITA como SANGUETSU - amaldiçoada
+    2 KIDORAMA como HAKAMIRI - amaldiçoada
+    3 KARMELITRA como NAHAI
+    4 MONKIRIA como ZANTORU
+    5 LOTTUS como KISAKI
+    6 SAMEZUKI como ASAKEGAYU
+    7 DUMMO como YAKANA
+    8 MITRIZ como KRAULER
+    9 MAGATHA como FILLHER
+    10 KAMSERA como BRAKEY
+    11 RAYSEN como KIZUMAKI
+
+Mesmo magia sendo proibido, o povo viu que de algum modo era mais vantajoso ter magos em uma tropa. Então Hu Grinf Yakana, um elfo gênio antigo de ramura criou a magia filtrada que chamamos de HEXA! Hu estudou por anos a magia em si, percebendo que havia um modo de usar magia sem correr o risco de explodir uma cidade ou fazer grandes males. Depois de anos estudando, Hu chegou a conclusão que poderia usar apenas a energia da magia e os conceitos básicos, mas… Tiraria qualquer poder maligno que faria a magia ser agressiva. Filtrando e criando a magia de Hexa que consiste em energia pura! Um dos exemplos mais claros é o canário de Mia citado no tópico "HEXA" e a descarga do uniforme crystaler, também citado no tópico "HEXA". "O canário de Mia se acerta em um outro soldado Crystaler, esgota a energia do inimigo e reabastece o seu próprio uniforme!" "A descarga do uniforme Crystaler é feita quando estão em sobrecarga com todos os canais cheios de Hexa! A explosão de hexa em volta consome toda a energia dos uniformes e dos corpos em um raio de 30 metros, sendo composto de três ondas de choque, caso for atingido pelas tres poderá danificar gravemente o uniforme" 
+    
+Mesmo não sendo capaz de matar ninguém, a magia hexa é muito poderosa pois usada da forma correta te permite longas batalhas sem nem mesmo se cansar. Porém não se enganem, pois um soco ampliado com hexa pode rachar uma pedra de 100 quilos ao meio, mas isso só acontecerá com muito treino.
+
+—------------------------------------------------------------------------------------------------------------------------
+
+ 
+
+HEXA    
+    
+1- CANÁRIO: O golpe canário consiste em reunir toda sua concentração interior e energia nas palmas da mão, soltando o pulso de energia hexa diretamente pela palma das mãos que se juntam. Esse golpe é uma modificação do "PULSO HEXAGONAL" criado pela Crystaler Millena Nahai. 
+
+              O'QUE ELE OFERECE?: O cenário pode romper a barreira protetora dos 
+              uniformes tanto tamai, otomi ou Komoi e atingir o núcleo, piorando a 
+              eficácia, danificando ou até mesmo consumindo a energia do núcleo e 
+              desativado pra sempre o uniforme.Claro que isso depende das emoções  
+              contidas no canário de Mia.
+                            
+              SOMENTE MIA PODE USAR?: Sim e não... Mia é a única que sabe como               
+              transferir o pulso hexagonal para a palma da mão, mas nada que um bom 
+              momento treinando não possa resolver. Já vou adiantando, é muito difícil 
+              concentrar hexa nas palmas das mãos.
+                                 
+ 2- PULSO HEXAGONAL: O golpe "pulso hexagonal" consiste em reunir toda energia armazenada nas "veias de hexa" do uniforme e expelir em três ondas de choque feitas de hexa. Todos os Crystalers podem usar essa técnica.
+                     
+              O'QUE ELE OFERECE?: O "Pulso hexagonal" pode exaustar os inimigos
+              em uma área de 40 metros, os lançando longe como se fosse uma onda 
+              de choque de uma bomba média. Nesse tempo seu uniforme pode ser 
+              gravemente danificado tanto com o impacto no chão quanto com o impacto de 
+              interferência no hexa
+
+              O'QUE É INTERFERÊNCIA DE HEXA?                           
+                             - Interferência no hexa é quando uma quantidade absurda de hexa se 
+                               choca com seu uniforme, como é no caso do pulso hexagonal. Essa                            
+                               interferência pode causar uma falha entre o hexa do uniforme e seu             
+                               hexa, interrompendo e fazendo o uniforme se desativar temporariamente       
+                               por alguns minutos ou horas, mas ainda sem a capacidade de danificar
+                               permanentemente como o canário de MIA.
+
+         COMO USAR?: Para usar o pulso, será necessário que seu uniforme sofra uma 
+         carga extrema de hexa repentina ou esteja em carga excessiva que é
+         O'QUE É CARGA EXCESSIVA?: É quando o uniforme está totalmente sobrecarregado              
+         pela energia hexa Millena também adaptou um golpe misturando canário e pulso
+         hexagonal e isso é o que vamos ver na próxima linha.
+                      
+                      
+                      
+3- FALCÃO: O golpe "falcão" consiste em uma junção entre canário e pulso hexagonal. Foi uma aprimoração feita também por Millena Nahai.
+            
+         O'QUE ELE OFERECE?: O golpe "falcão" como dito antes é uma junção de dois
+ataques. Mia percebeu que mesmo sendo um golpe letal, o canário ainda precisaria de uma carga jamais vista de hexa ou…  Como Mia descobriu, talvez uma só carga não seria possível, mas um ciclo onde se esgotava a hexa e se regenerava, justamente com o pulso hexagonal isso seria possível.
+                            
+         COMO USAR?: Para usar o "Falcão" é preciso usar co punho hexagonal, fazendo com que o próximo golpe que der drene o hexa do inimigo e converta em hexa para seu uniforme. EXEMPLO: - Há um grupo de inimigo a sua frente e você está sobrecarregado de Hexa, solte o pulso hexagonal roubando o hexa dos inimigos e logo gaste esse hexa acertando um golpe poderoso de Canário que também pelo pulso hexagonal ter ativado antes, lhe permite roubar hexa inimigo de novo com canário que logo sobrecarrega o uniforme tornando possível um proximo pulso hexagonal e repetindo esse ciclo quantas vezes aguentar, infinitamente gastando e reabastecendo o hexa do uniforme. 
+                                
+Esse é um golpe poderoso de Mia que somente ela sabe como fazer pois não revelou sua técnica a ninguém. O golpe é capaz de destruir completamente seu uniforme. Desde pequena Mia foi proibida de usar essa técnica pois um dia na academia Crystaler quando era criança, destruiu o núcleo do uniforme de seu oponente com esse misterioso golpe, fazendo assim seus mestres proibirem de usar novamente esse golpe. Reportaram Millena a Sadistic como uma potencial arma, a única até agora que poderia destruir a energia infinita do núcleo do uniforme Crystaler. Os maiorais de sadistic aprovaram a repreensão que deram a Mia e apelidaram o "falcão" de "devorador de hexa" Pois como dito antes, ele consumia a intocável e infinita energia dos irmãos sankoi que estava armazenada no núcleo/amuleto do uniforme crystaler e o destruiu. 
+
+CURIOSIDADE 2: esse foi um dos motivos que levou todos chamarem  Mia de demônio. 
+
+</pre>
+</div>
+</div>
+
+    <section id="topico-11" class="section">
+        <div class="container">
+            <h2 id="topico-11" class="font-cinzel">TÓPICO 11: CÓDIGO, IDIOMAS</h2>
+
+            <div class="data-grid">
+                <div class="data-card">
+                    <h3 class="font-cinzel">IDIOMAS DE RAMURA</h3>
+                    <ul class="culture-list" style="columns: 1; margin-bottom: 0;">
+                        <li><strong>AKRAZIANO:</strong> Língua dos Akrazis.</li>
+                        <li><strong>AFAR:</strong> Língua dos elfos.</li>
+                        <li><strong>TRÁIOL ANTIGO:</strong> Primeiro idioma de Sadistic.</li>
+                        <li><strong>TRÁIOL NOVO:</strong> Idioma mais falado.</li>
+                    </ul>
+                    <p style="margin-top: 15px; color: var(--color-magic-violet); font-size: 0.95em;">
+                        **Exemplo Tráiol Antigo:** **LIPRUGIO** (Nojento). **IDRANCES LIPRUGIO** (Pedaço de Lixo de Idrael).
+                    </p>
+                </div>
+
+                <div class="data-card">
+                    <h3 class="font-cinzel">CULTURA E CÓDIGO DE HONRA</h3>
+                    <p style="color: var(--color-gold);">**Patentes Militares:**</p>
+                    <ul class="culture-list" style="columns: 2;">
+                        <li>ALTA: General</li>
+                        <li>MÉDIA: Coronel</li>
+                        <li>BAIXA: Varão</li>
+                        <li>COMEÇO: Soldado</li>
+                    </ul>
+                    <p style="margin-top: 15px;">**Conduta Honrosa:** Duas mãos na espada longa ou espadas leves combinadas.</p>
+                </div>
+            </div>
+            
+            <h3 class="font-cinzel">CURIOSIDADES CULTURAIS</h3>
+            <div class="data-grid">
+                <div class="data-card">
+                    <h4 class="font-cinzel">SANGUETSUS (Família)</h4>
+                    <ul class="culture-list" style="columns: 2;">
+                        <li>Pai: Onã | Mãe: Uzê</li>
+                        <li>Irmã: Uzou | Irmão: Izei</li>
+                        <li>Avô: Koz | Avó: Gao</li>
+                    </ul>
+                </div>
+                <div class="data-card">
+                    <h4 class="font-cinzel">REFEIÇÕES</h4>
+                    <ul class="culture-list" style="columns: 1;">
+                        <li>Café da Manhã: **Mihao** (Mingau).</li>
+                        <li>Almoço (mais importante): **Caetê**.</li>
+                        <li>Jantar (menos importante): **Panchoo**.</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </section>
+<div id="visor-img" onclick="this.style.display='none'">
+  <img id="img-alvo">
+</div>
+
+    <footer>
+        <p class="font-garamond">© Arquivos de Taka no Ike - Ano 516. Portal Narrativo Concept. Projeto: A Crônica do Hexa.</p>
+    </footer>
+
+    <script>
+        function createLightParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'light-particle';
+            
+            const size = Math.random() * 6 + 2; 
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+            
+            // Posição aleatória em toda a tela
+            particle.style.left = `${Math.random() * 100}vw`;
+            particle.style.top = `${100 + Math.random() * 10}vh`; // Começa abaixo da tela para subir
+            
+            // Duração e Atraso para um fluxo irregular e constante
+            particle.style.animationDuration = `${Math.random() * 7 + 4}s`; // 4s a 11s
+            particle.style.animationDelay = `-${Math.random() * 5}s`; // Começa a animação em um ponto aleatório
+
+            // Alterna as cores para criar um campo de energia misturado
+            const colors = ['var(--color-hexa-blue)', 'var(--color-magic-violet)', 'var(--color-gold)'];
+            particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+
+            document.body.appendChild(particle);
+
+            // Remove a partícula após a animação para liberar memória
+            particle.addEventListener('animationend', () => {
+                particle.remove();
+            });
+        }
+
+        function generateParticles() {
+            // Cria um fluxo constante e rápido de partículas Hexa
+            setInterval(createLightParticle, 100); // Mais partículas, mais rápido
+            
+            // Cria um número inicial para garantir que a tela comece cheia
+            for (let i = 0; i < 50; i++) {
+                setTimeout(createLightParticle, i * 50);
+            }
+        }
+
+  function mostrarImagem(url) {
+    document.getElementById("img-alvo").src = url;
+    document.getElementById("visor-img").style.display = "flex";
+  }
+
+        generateParticles();
+/* --- Scroll Magic (Aparição suave) --- */
+const observer = new IntersectionObserver((entradas)=>{
+    entradas.forEach(e=>{
+        if (e.isIntersecting) e.target.classList.add('visivel');
+    });
+});
+document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll('.fade-magic').forEach(el => observer.observe(el));
+});
+
+/* --- Runas flutuantes --- */
+const runas = ["ᚠ","ᚢ","ᚦ","ᚨ","ᚱ","ᛉ","ᛞ","ᛟ"];
+function gerarRunas() {
+    for (let i = 0; i < 14; i++) {
+        const r = document.createElement("div");
+        r.className = "magic-rune";
+        r.innerText = runas[Math.floor(Math.random()*runas.length)];
+        r.style.left = Math.random()*100 + "vw";
+        r.style.top = "110vh";
+        r.style.animationDelay = (Math.random()*6)+"s";
+        r.style.fontSize = (1 + Math.random()*3)+"rem";
+        document.body.appendChild(particle);
+    }
+}
+gerarRunas();
+
+    </script>
+</body>
+</html>
